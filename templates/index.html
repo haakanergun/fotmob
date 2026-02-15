@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Betting Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --success: #34a853;
+            --warning: #fbbc04;
+            --danger: #ea4335;
+            --dark: #202124;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 0.75rem 1.5rem !important;
+            border-radius: 8px;
+            margin: 0 0.25rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary);
+            color: white !important;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin: 2rem auto;
+            max-width: 1400px;
+            padding: 2rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+        }
+
+        .prompt-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .match-summary {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .team-badge {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            background: #f0f0f0;
+            margin-right: 0.5rem;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .nav-tabs .nav-link.active {
+            background: white;
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Kelly Calculator Styles */
+        .result-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .result-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .result-card.red {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .result-card.blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .zone-indicator {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .zone-green {
+            background: var(--success);
+            color: white;
+        }
+
+        .zone-yellow {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .zone-red {
+            background: var(--danger);
+            color: white;
+        }
+
+        .value-display {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        /* Home Page - Match List Styles */
+        .match-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+        .match-card:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateX(4px);
+        }
+        .match-card.has-lineup {
+            border-left-color: var(--success);
+            background: linear-gradient(90deg, rgba(52,168,83,0.05) 0%, white 100%);
+        }
+        .match-card.is-live {
+            border-left-color: var(--danger);
+            background: linear-gradient(90deg, rgba(234,67,53,0.05) 0%, white 100%);
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-left-color: var(--danger); }
+            50% { border-left-color: #ff8a80; }
+        }
+        .match-time {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            min-width: 60px;
+        }
+        .match-teams {
+            flex: 1;
+            font-weight: 500;
+        }
+        .match-teams .vs {
+            color: #999;
+            margin: 0 0.5rem;
+        }
+        .match-tournament {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .lineup-badge {
+            background: var(--success);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .live-badge {
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        .match-score {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        .filter-btn {
+            border: 2px solid #e0e0e0;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        .date-nav {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .date-nav button {
+            border: none;
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .date-nav span {
+            font-weight: 600;
+            min-width: 120px;
+            text-align: center;
+        }
+        .section-title {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #eee;
+        }
+        .btn-analyze {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-analyze:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-live-analyze {
+            background: linear-gradient(135deg, #ea4335 0%, #ff6b6b 100%);
+        }
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .stat-card h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--primary);
+        }
+        .stat-card p {
+            margin: 0;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        /* Sport Selector */
+        .sport-selector {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.25rem;
+            background: #f0f0f0;
+            border-radius: 10px;
+            margin-right: 1rem;
+        }
+        .sport-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sport-btn.active {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .sport-btn.football.active {
+            color: #34a853;
+        }
+        .sport-btn.basketball.active {
+            color: #ff6b00;
+        }
+
+        /* Basketball specific styles */
+        .basketball-theme {
+            --sport-color: #ff6b00;
+        }
+        .match-card.basketball {
+            border-left-color: #ff6b00;
+        }
+        .match-card.basketball.is-live {
+            border-left-color: #ff6b00;
+            animation: pulse-border-basketball 2s infinite;
+        }
+        @keyframes pulse-border-basketball {
+            0%, 100% { border-left-color: #ff6b00; }
+            50% { border-left-color: #ffa500; }
+        }
+        .btn-basketball {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff9500 100%) !important;
+        }
+        .quarter-score {
+            font-size: 0.7rem;
+            color: #888;
+            margin-top: 0.15rem;
+        }
+        .score-time-wrapper {
+            min-width: 80px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">🎯 Sports Betting Analyzer</a>
+            <div class="d-flex align-items-center">
+                <!-- Sport Selector -->
+                <div class="sport-selector">
+                    <button class="sport-btn football active" onclick="switchSport('football')">⚽ Football</button>
+                    <button class="sport-btn basketball" onclick="switchSport('basketball')">🏀 Basketball</button>
+                </div>
+                <div class="navbar-nav">
+                    <a class="nav-link active" id="navHome" onclick="showPage('home')">🏠 Today's Matches</a>
+                    <a class="nav-link" id="navAnalyzer" onclick="showPage('analyzer')">📊 Pre-Match</a>
+                    <a class="nav-link" id="navLive" onclick="showPage('live')">🔴 Live Match</a>
+                    <a class="nav-link" id="navKelly" onclick="showPage('kelly')">🎰 Kelly Calculator</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+
+        <!-- ===== HOME PAGE - TODAY'S MATCHES ===== -->
+        <div class="page-section active" id="pageHome">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 id="homeTitle">⚽ Today's Football Matches</h2>
+                <div class="d-flex gap-3 align-items-center">
+                    <div class="date-nav">
+                        <button onclick="changeDate(-1)">←</button>
+                        <span id="currentDate"></span>
+                        <button onclick="changeDate(1)">→</button>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="loadMatches()">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-cards" id="statsCards">
+                <div class="stat-card">
+                    <h3 id="statUpcoming">-</h3>
+                    <p>Upcoming</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statLive" style="color: var(--danger);">-</h3>
+                    <p>Live Now</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statLineups" style="color: var(--success);">-</h3>
+                    <p>With Lineups</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statFinished" style="color: #666;">-</h3>
+                    <p>Finished</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="d-flex gap-2 mb-4 flex-wrap" id="filterButtons">
+                <button class="filter-btn active" data-filter="all" onclick="filterMatches('all', this)">All Matches</button>
+                <button class="filter-btn" data-filter="lineups" onclick="filterMatches('lineups', this)">✓ Lineups Ready</button>
+                <button class="filter-btn" data-filter="live" onclick="filterMatches('live', this)">🔴 Live</button>
+                <button class="filter-btn" data-filter="upcoming" onclick="filterMatches('upcoming', this)">⏰ Upcoming</button>
+                <span class="mx-2"></span>
+                <button class="filter-btn" data-sort="time" onclick="changeSortOrder('time', this)">🕐 By Time</button>
+                <button class="filter-btn" data-sort="tournament" onclick="changeSortOrder('tournament', this)">🏆 By League</button>
+            </div>
+
+            <!-- Loading -->
+            <div id="homeLoading" class="text-center py-5" style="display: none;">
+                <div class="spinner-border text-primary" role="status"></div>
+                <p class="mt-3 text-muted">Loading matches...</p>
+            </div>
+
+            <!-- Matches List -->
+            <div id="matchesList"></div>
+        </div>
+
+        <!-- ===== MATCH ANALYZER PAGE ===== -->
+        <div class="page-section" id="pageAnalyzer">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h2 class="mb-3">📊 Match Analysis</h2>
+                    <p class="text-muted">Enter a SofaScore Match ID to generate a comprehensive betting analysis
+                        prompt.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <div class="row align-items-end">
+                            <div class="col-8">
+                                <label class="form-label fw-bold">SofaScore Match ID</label>
+                                <input type="text" class="form-control" id="matchId" placeholder="e.g., 14025092">
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-primary w-100" onclick="analyzeMatch()">
+                                    🔍 Analyze
+                                </button>
+                            </div>
+                        </div>
+                        <small class="text-muted mt-2 d-block">
+                            💡 Find Match ID from sofascore.com/match/[ID]
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h4>Fetching match data...</h4>
+                <p class="text-muted">This may take 30-60 seconds. You can switch tabs - data will be preserved.</p>
+            </div>
+
+            <!-- Results -->
+            <div id="results" style="display: none;">
+                <!-- Match Summary -->
+                <div class="match-summary mb-4" id="matchSummary"></div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#promptTab">📝 Full
+                            Prompt</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#matchTab">📋 Match
+                            Details</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#perfTab">📈 Performance</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#lineupTab">👥 Lineups</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content pt-3">
+                    <div class="tab-pane fade show active" id="promptTab">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="text-muted" id="promptLength"></span>
+                            <div>
+                                <button class="btn btn-outline-primary btn-sm me-2" onclick="copyPrompt()">📋
+                                    Copy</button>
+                                <button class="btn btn-outline-success btn-sm" onclick="downloadPrompt()">📥
+                                    Download</button>
+                            </div>
+                        </div>
+                        <div class="prompt-box" id="promptContent"></div>
+                    </div>
+                    <div class="tab-pane fade" id="matchTab">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="matchTable">
+                                <thead>
+                                    <tr>
+                                        <th>Field</th>
+                                        <th>Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="perfTab">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-sm" id="perfTable">
+                                <thead></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="lineupTab">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-sm" id="lineupTable">
+                                <thead></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error -->
+            <div class="alert alert-danger" id="error" style="display: none;">
+                <strong>Error:</strong> <span id="errorMessage"></span>
+            </div>
+        </div>
+
+        <!-- ===== LIVE MATCH PAGE ===== -->
+        <div class="page-section" id="pageLive">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h2 class="mb-3">🔴 Live Match Analysis</h2>
+                    <p class="text-muted">Enter a Match ID of a currently playing match to get live analysis.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="card p-4">
+                        <div class="row align-items-end">
+                            <div class="col-8">
+                                <label class="form-label fw-bold">Live Match ID</label>
+                                <input type="text" class="form-control" id="liveMatchId" placeholder="e.g., 14109770">
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-danger w-100" onclick="fetchLiveData()">
+                                    🔴 Get Live Data
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <button class="btn btn-outline-secondary btn-sm" onclick="startAutoRefresh()" id="btnAutoRefresh">
+                                🔄 Auto-refresh (30s)
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm" onclick="stopAutoRefresh()" id="btnStopRefresh" style="display:none;">
+                                ⏹️ Stop refresh
+                            </button>
+                            <span class="ms-2 text-muted" id="lastUpdate"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Loading -->
+            <div class="loading" id="liveLoading">
+                <div class="spinner"></div>
+                <h4>Fetching live data...</h4>
+            </div>
+
+            <!-- Live Results -->
+            <div id="liveResults" style="display: none;">
+                <!-- Score Header -->
+                <div class="card mb-4 p-4" id="liveScoreCard">
+                    <div class="row align-items-center text-center">
+                        <div class="col-4">
+                            <h3 class="mb-0" id="liveHomeTeam">Home</h3>
+                        </div>
+                        <div class="col-4">
+                            <div class="display-4 fw-bold" id="liveScore">0 - 0</div>
+                            <span class="badge bg-danger" id="liveStatus">LIVE</span>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="mb-0" id="liveAwayTeam">Away</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- xG Comparison -->
+                <div class="card mb-4 p-3">
+                    <h5>📊 xG Comparison</h5>
+                    <div class="row text-center">
+                        <div class="col-5">
+                            <div class="display-6 text-primary" id="liveHomeXg">0.00</div>
+                            <small class="text-muted">xG (<span id="liveHomeShots">0</span> shots)</small>
+                        </div>
+                        <div class="col-2 d-flex align-items-center justify-content-center">
+                            <span class="text-muted">vs</span>
+                        </div>
+                        <div class="col-5">
+                            <div class="display-6 text-primary" id="liveAwayXg">0.00</div>
+                            <small class="text-muted">xG (<span id="liveAwayShots">0</span> shots)</small>
+                        </div>
+                    </div>
+                    <div class="progress mt-3" style="height: 25px;">
+                        <div class="progress-bar bg-primary" id="xgProgressHome" style="width: 50%;">Home</div>
+                        <div class="progress-bar bg-secondary" id="xgProgressAway" style="width: 50%;">Away</div>
+                    </div>
+                </div>
+
+                <!-- Stats & Incidents Row -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card p-3 h-100">
+                            <h5>📈 Key Stats</h5>
+                            <table class="table table-sm mb-0" id="liveStatsTable">
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card p-3 h-100">
+                            <h5>⚡ Key Incidents</h5>
+                            <div id="liveIncidents" style="max-height: 200px; overflow-y: auto;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Momentum -->
+                <div class="card mb-4 p-3">
+                    <h5>🌊 Momentum</h5>
+                    <div class="row text-center mb-2">
+                        <div class="col-4">
+                            <strong id="homePressure">0</strong> min
+                            <br><small class="text-muted">Home pressure</small>
+                        </div>
+                        <div class="col-4">
+                            <span class="badge" id="momentumBadge">NEUTRAL</span>
+                        </div>
+                        <div class="col-4">
+                            <strong id="awayPressure">0</strong> min
+                            <br><small class="text-muted">Away pressure</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Odds -->
+                <div class="card mb-4 p-3">
+                    <h5>💰 Live Odds</h5>
+                    <div class="row" id="liveOddsContainer"></div>
+                </div>
+
+                <!-- Live Prompt -->
+                <div class="card p-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0">📝 Live Analysis Prompt</h5>
+                        <div>
+                            <button class="btn btn-outline-primary btn-sm me-2" onclick="copyLivePrompt()">📋 Copy</button>
+                            <button class="btn btn-outline-success btn-sm" onclick="downloadLivePrompt()">📥 Download</button>
+                        </div>
+                    </div>
+                    <div class="prompt-box" id="livePromptContent" style="max-height: 400px;"></div>
+                </div>
+            </div>
+
+            <!-- Live Error -->
+            <div class="alert alert-danger" id="liveError" style="display: none;">
+                <strong>Error:</strong> <span id="liveErrorMessage"></span>
+            </div>
+        </div>
+
+        <!-- ===== KELLY CALCULATOR PAGE ===== -->
+        <div class="page-section" id="pageKelly">
+            <div class="text-center mb-4">
+                <h2>🎰 Kelly Criterion Calculator</h2>
+                <p class="text-muted">Calculate optimal bet sizing based on your edge</p>
+            </div>
+
+            <!-- Input Section -->
+            <div class="card p-4 mb-4">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">📊 Your Probability (%)</label>
+                        <div class="slider-label">
+                            <small class="text-muted">1%</small>
+                            <span class="value-display" id="probDisplay">55%</span>
+                            <small class="text-muted">99%</small>
+                        </div>
+                        <input type="range" class="form-range" id="probability" min="1" max="99" value="55"
+                            oninput="updateKelly()">
+                        <div class="input-group mt-2">
+                            <input type="number" class="form-control text-center" id="probInput" value="55" min="1"
+                                max="99" onchange="syncProbSlider()">
+                            <span class="input-group-text">%</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">💰 Market Odds (Decimal)</label>
+                        <div class="slider-label">
+                            <small class="text-muted">1.10</small>
+                            <span class="value-display" id="oddsDisplay">2.00</span>
+                            <small class="text-muted">20.00</small>
+                        </div>
+                        <input type="range" class="form-range" id="odds" min="1.10" max="20" step="0.05" value="2.00"
+                            oninput="updateKelly()">
+                        <div class="input-group mt-2">
+                            <input type="number" class="form-control text-center" id="oddsInput" value="2.00" min="1.01"
+                                max="100" step="0.01" onchange="syncOddsSlider()">
+                            <span class="input-group-text">odds</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">🏦 Bankroll (TL)</label>
+                        <div class="slider-label">
+                            <small class="text-muted">100</small>
+                            <span class="value-display" id="bankrollDisplay">1,000 TL</span>
+                            <small class="text-muted">100,000</small>
+                        </div>
+                        <input type="range" class="form-range" id="bankroll" min="100" max="100000" step="100"
+                            value="1000" oninput="updateKelly()">
+                        <div class="input-group mt-2">
+                            <input type="number" class="form-control text-center" id="bankrollInput" value="1000"
+                                min="100" step="100" onchange="syncBankrollSlider()">
+                            <span class="input-group-text">TL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="result-card" id="edgeCard">
+                        <h2 id="edgeValue">+5.00%</h2>
+                        <p class="mb-0">Edge</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="result-card blue">
+                        <h2 id="fairOddsValue">1.82</h2>
+                        <p class="mb-0">Fair Odds</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="result-card blue">
+                        <h2 id="fullKellyValue">10.0%</h2>
+                        <p class="mb-0">Full Kelly</p>
+                        <small id="fullKellyAmount">= 100 TL</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="result-card green">
+                        <h2 id="quarterKellyValue">2.5%</h2>
+                        <p class="mb-0">1/4 Kelly ⭐</p>
+                        <small id="quarterKellyAmount">= 25 TL</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zone Indicator -->
+            <div class="text-center mb-4">
+                <p class="mb-2">Current odds zone:</p>
+                <div class="zone-indicator" id="zoneIndicator">🟢 GREEN - BET!</div>
+            </div>
+
+            <!-- Threshold Table -->
+            <div class="card p-3 mb-4">
+                <h5 class="mb-3">🚦 Odds Thresholds</h5>
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Zone</th>
+                            <th>Odds Range</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="table-success">
+                            <td>🟢 Green</td>
+                            <td id="greenRange">≥ 2.00</td>
+                            <td><strong>BET</strong> with confidence</td>
+                        </tr>
+                        <tr class="table-warning">
+                            <td>🟡 Yellow</td>
+                            <td id="yellowRange">1.82 - 2.00</td>
+                            <td>Consider small stake</td>
+                        </tr>
+                        <tr class="table-danger">
+                            <td>🔴 Red</td>
+                            <td id="redRange">&lt; 1.82</td>
+                            <td><strong>PASS</strong> - No value</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recommendation -->
+            <div class="card p-4" id="kellyRecommendation">
+                <h4 id="kellyRecTitle" class="text-success">✅ BET 25.00 TL (1/4 Kelly)</h4>
+                <p id="kellyRecText" class="text-muted mb-0">On odds 2.00 with 55% probability</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // State management - data persists when switching tabs
+        let appState = {
+            currentPrompt: '',
+            currentMatchId: '',
+            analysisData: null,
+            isLoading: false
+        };
+
+        // Page switching (SPA style - no reload)
+        function showPage(page) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(n => n.classList.remove('active'));
+
+            if (page === 'home') {
+                document.getElementById('pageHome').classList.add('active');
+                document.getElementById('navHome').classList.add('active');
+            } else if (page === 'analyzer') {
+                document.getElementById('pageAnalyzer').classList.add('active');
+                document.getElementById('navAnalyzer').classList.add('active');
+            } else if (page === 'live') {
+                document.getElementById('pageLive').classList.add('active');
+                document.getElementById('navLive').classList.add('active');
+            } else {
+                document.getElementById('pageKelly').classList.add('active');
+                document.getElementById('navKelly').classList.add('active');
+            }
+        }
+
+        // ===== HOME PAGE - MATCHES LIST =====
+        let homeState = {
+            currentDate: new Date().toISOString().split('T')[0],
+            matches: { upcoming: [], live: [], finished: [] },
+            filter: 'all',
+            sport: 'football',  // 'football' or 'basketball'
+            sortBy: 'time'  // 'time' or 'tournament'
+        };
+
+        function formatDate(dateStr) {
+            const d = new Date(dateStr);
+            return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+
+        function switchSport(sport) {
+            homeState.sport = sport;
+            
+            // Update UI
+            document.querySelectorAll('.sport-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.sport-btn.${sport}`).classList.add('active');
+            
+            // Update title
+            const emoji = sport === 'football' ? '⚽' : '🏀';
+            const sportName = sport.charAt(0).toUpperCase() + sport.slice(1);
+            document.getElementById('homeTitle').textContent = `${emoji} Today's ${sportName} Matches`;
+            
+            // Reload matches
+            loadMatches();
+        }
+
+        function changeDate(delta) {
+            const d = new Date(homeState.currentDate);
+            d.setDate(d.getDate() + delta);
+            homeState.currentDate = d.toISOString().split('T')[0];
+            document.getElementById('currentDate').textContent = formatDate(homeState.currentDate);
+            loadMatches();
+        }
+
+        async function loadMatches() {
+            document.getElementById('homeLoading').style.display = 'block';
+            document.getElementById('matchesList').innerHTML = '';
+
+            try {
+                const resp = await fetch(`/api/upcoming?date=${homeState.currentDate}&sport=${homeState.sport}&sort=${homeState.sortBy}`);
+                const data = await resp.json();
+
+                if (!data.success) throw new Error(data.error);
+
+                homeState.matches = {
+                    upcoming: data.upcoming || [],
+                    live: data.live || [],
+                    finished: data.finished || []
+                };
+
+                // Update stats
+                document.getElementById('statUpcoming').textContent = data.counts?.upcoming || 0;
+                document.getElementById('statLive').textContent = data.counts?.live || 0;
+                document.getElementById('statLineups').textContent = data.counts?.with_lineups || 0;
+                document.getElementById('statFinished').textContent = data.counts?.finished || 0;
+
+                renderMatches();
+            } catch (err) {
+                document.getElementById('matchesList').innerHTML = `
+                    <div class="alert alert-danger">Failed to load matches: ${err.message}</div>
+                `;
+            } finally {
+                document.getElementById('homeLoading').style.display = 'none';
+            }
+        }
+
+        function filterMatches(filter, btn) {
+            homeState.filter = filter;
+            document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderMatches();
+        }
+
+        function changeSortOrder(sortBy, btn) {
+            homeState.sortBy = sortBy;
+            document.querySelectorAll('.filter-btn[data-sort]').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            loadMatches();  // Reload with new sort order
+        }
+
+        function renderMatches() {
+            const { upcoming, live, finished } = homeState.matches;
+            const filter = homeState.filter;
+            let html = '';
+
+            // Live matches
+            let liveFiltered = live;
+            if (filter === 'lineups') liveFiltered = live.filter(m => m.has_lineups);
+            if (filter === 'upcoming') liveFiltered = [];
+            if (filter !== 'upcoming' && liveFiltered.length > 0) {
+                html += '<div class="section-title">🔴 Live Now</div>';
+                html += liveFiltered.map(m => renderMatchCard(m, 'live')).join('');
+            }
+
+            // Upcoming matches
+            let upcomingFiltered = upcoming;
+            if (filter === 'lineups') upcomingFiltered = upcoming.filter(m => m.has_lineups);
+            if (filter === 'live') upcomingFiltered = [];
+            if (filter !== 'live' && upcomingFiltered.length > 0) {
+                html += '<div class="section-title">⏰ Upcoming</div>';
+                html += upcomingFiltered.map(m => renderMatchCard(m, 'upcoming')).join('');
+            }
+
+            // Finished matches (only if "all" filter)
+            if (filter === 'all' && finished.length > 0) {
+                html += '<div class="section-title">✓ Finished</div>';
+                html += finished.slice(0, 20).map(m => renderMatchCard(m, 'finished')).join('');
+            }
+
+            if (!html) {
+                html = '<div class="text-center py-5 text-muted">No matches found for selected filter</div>';
+            }
+
+            document.getElementById('matchesList').innerHTML = html;
+        }
+
+        function renderMatchCard(match, type) {
+            const isLive = type === 'live';
+            const hasLineup = match.has_lineups;
+            const isFinished = type === 'finished';
+            const isBasketball = homeState.sport === 'basketball';
+
+            let statusBadge = '';
+            if (isLive) statusBadge = '<span class="live-badge">LIVE</span>';
+            else if (hasLineup) statusBadge = '<span class="lineup-badge">LINEUP ✓</span>';
+
+            let scoreOrTime = '';
+            if (isLive || isFinished) {
+                scoreOrTime = `<span class="match-score">${match.home_score ?? 0} - ${match.away_score ?? 0}</span>`;
+                
+                // Add quarter scores for basketball
+                if (isBasketball && match.quarters) {
+                    const q = match.quarters;
+                    const quarters = [];
+                    if (q.q1?.home != null) quarters.push(`Q1: ${q.q1.home}-${q.q1.away}`);
+                    if (q.q2?.home != null) quarters.push(`Q2: ${q.q2.home}-${q.q2.away}`);
+                    if (q.q3?.home != null) quarters.push(`Q3: ${q.q3.home}-${q.q3.away}`);
+                    if (q.q4?.home != null) quarters.push(`Q4: ${q.q4.home}-${q.q4.away}`);
+                    if (quarters.length > 0) {
+                        scoreOrTime += `<div class="quarter-score">${quarters.join(' | ')}</div>`;
+                    }
+                }
+            } else {
+                scoreOrTime = `<span class="match-time">${match.start_time}</span>`;
+            }
+
+            let actionBtn = '';
+            const btnClass = isBasketball ? 'btn-basketball' : '';
+            if (isLive) {
+                actionBtn = `<button class="btn-analyze btn-live-analyze ${btnClass}" onclick="quickAnalyze(${match.id}, 'live')">🔴 Live Analysis</button>`;
+            } else if (!isFinished) {
+                actionBtn = `<button class="btn-analyze ${btnClass}" onclick="quickAnalyze(${match.id}, 'prematch')">📊 Analyze</button>`;
+            }
+
+            const sportClass = isBasketball ? 'basketball' : '';
+            return `
+                <div class="match-card ${sportClass} ${hasLineup ? 'has-lineup' : ''} ${isLive ? 'is-live' : ''}" data-id="${match.id}">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="score-time-wrapper">
+                            ${scoreOrTime}
+                        </div>
+                        <div class="match-teams">
+                            <strong>${match.home_team}</strong>
+                            <span class="vs">vs</span>
+                            <strong>${match.away_team}</strong>
+                            ${statusBadge}
+                        </div>
+                        <div class="match-tournament">${match.tournament}</div>
+                        ${actionBtn}
+                    </div>
+                </div>
+            `;
+        }
+
+        function quickAnalyze(matchId, type) {
+            if (type === 'live') {
+                document.getElementById('liveMatchId').value = matchId;
+                showPage('live');
+                fetchLiveData();
+            } else {
+                document.getElementById('matchId').value = matchId;
+                showPage('analyzer');
+                analyzeMatch();
+            }
+        }
+
+        // Initialize home page
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('currentDate').textContent = formatDate(homeState.currentDate);
+            loadMatches();
+        });
+
+        // Match Analysis
+        async function analyzeMatch() {
+            const matchId = document.getElementById('matchId').value.trim();
+            if (!matchId) {
+                alert('Please enter a Match ID');
+                return;
+            }
+
+            appState.currentMatchId = matchId;
+            appState.isLoading = true;
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+
+            // Determine API endpoint based on sport
+            const endpoint = homeState.sport === 'basketball' 
+                ? '/api/analyze/basketball' 
+                : '/api/analyze';
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ match_id: matchId })
+                });
+
+                const data = await response.json();
+                appState.isLoading = false;
+                document.getElementById('loading').style.display = 'none';
+
+                if (data.success) {
+                    appState.currentPrompt = data.prompt;
+                    appState.analysisData = data;
+                    displayResults(data);
+                } else {
+                    document.getElementById('error').style.display = 'block';
+                    document.getElementById('errorMessage').textContent = data.error;
+                }
+            } catch (err) {
+                appState.isLoading = false;
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('errorMessage').textContent = err.message;
+            }
+        }
+
+        function displayResults(data) {
+            document.getElementById('results').style.display = 'block';
+
+            const s = data.summary;
+            document.getElementById('matchSummary').innerHTML = `
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <span class="team-badge">${s.home_team || 'Home'}</span>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h4 class="text-muted mb-0">VS</h4>
+                        <small class="text-muted">${s.league || ''} | ${s.venue || ''}</small>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <span class="team-badge">${s.away_team || 'Away'}</span>
+                    </div>
+                </div>
+                <hr>
+                <div class="row text-center mt-3">
+                    <div class="col-4">
+                        <h5>${s.odds_home || '-'}</h5>
+                        <small class="text-muted">Home (${s.implied_home || '-'})</small>
+                    </div>
+                    <div class="col-4">
+                        <h5>${s.odds_draw || '-'}</h5>
+                        <small class="text-muted">Draw (${s.implied_draw || '-'})</small>
+                    </div>
+                    <div class="col-4">
+                        <h5>${s.odds_away || '-'}</h5>
+                        <small class="text-muted">Away (${s.implied_away || '-'})</small>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('promptContent').innerHTML = `<pre>${escapeHtml(data.prompt)}</pre>`;
+            document.getElementById('promptLength').textContent = `${data.prompt_length.toLocaleString()} characters`;
+
+            // Tables
+            if (data.match_data && data.match_data.length > 0) {
+                const matchRow = data.match_data[0];
+                let tableHtml = '';
+                for (const [key, value] of Object.entries(matchRow)) {
+                    tableHtml += `<tr><td><strong>${key}</strong></td><td>${value ?? ''}</td></tr>`;
+                }
+                document.querySelector('#matchTable tbody').innerHTML = tableHtml;
+            }
+
+            if (data.perf_data && data.perf_data.length > 0) {
+                const keys = Object.keys(data.perf_data[0]);
+                document.querySelector('#perfTable thead').innerHTML = '<tr>' + keys.map(k => `<th>${k}</th>`).join('') + '</tr>';
+                document.querySelector('#perfTable tbody').innerHTML = data.perf_data.map(row =>
+                    '<tr>' + keys.map(k => `<td>${row[k] ?? ''}</td>`).join('') + '</tr>'
+                ).join('');
+            }
+
+            if (data.lineup_data && data.lineup_data.length > 0) {
+                const displayKeys = ['team', 'player_name', 'position', 'stat_goals', 'stat_assists', 'stat_rating'];
+                const availableKeys = displayKeys.filter(k => k in data.lineup_data[0]);
+                document.querySelector('#lineupTable thead').innerHTML = '<tr>' + availableKeys.map(k => `<th>${k}</th>`).join('') + '</tr>';
+                document.querySelector('#lineupTable tbody').innerHTML = data.lineup_data.map(row =>
+                    '<tr>' + availableKeys.map(k => `<td>${row[k] ?? ''}</td>`).join('') + '</tr>'
+                ).join('');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function copyPrompt() {
+            navigator.clipboard.writeText(appState.currentPrompt).then(() => {
+                alert('Prompt copied to clipboard!');
+            });
+        }
+
+        function downloadPrompt() {
+            const blob = new Blob([appState.currentPrompt], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `prompt_${appState.currentMatchId}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Kelly Calculator
+        function syncProbSlider() {
+            document.getElementById('probability').value = document.getElementById('probInput').value;
+            updateKelly();
+        }
+        function syncOddsSlider() {
+            document.getElementById('odds').value = document.getElementById('oddsInput').value;
+            updateKelly();
+        }
+        function syncBankrollSlider() {
+            document.getElementById('bankroll').value = document.getElementById('bankrollInput').value;
+            updateKelly();
+        }
+
+        function updateKelly() {
+            const prob = parseFloat(document.getElementById('probability').value) / 100;
+            const odds = parseFloat(document.getElementById('odds').value);
+            const bankroll = parseFloat(document.getElementById('bankroll').value);
+
+            // Update displays
+            document.getElementById('probDisplay').textContent = (prob * 100).toFixed(0) + '%';
+            document.getElementById('probInput').value = (prob * 100).toFixed(0);
+            document.getElementById('oddsDisplay').textContent = odds.toFixed(2);
+            document.getElementById('oddsInput').value = odds.toFixed(2);
+            document.getElementById('bankrollDisplay').textContent = bankroll.toLocaleString() + ' TL';
+            document.getElementById('bankrollInput').value = bankroll;
+
+            // Calculations
+            const impliedProb = 1 / odds;
+            const edge = prob - impliedProb;
+            const fairOdds = 1 / prob;
+
+            const b = odds - 1;
+            const q = 1 - prob;
+            let kellyFull = (b * prob - q) / b;
+            kellyFull = Math.max(0, kellyFull);
+            const kellyQuarter = kellyFull * 0.25;
+
+            const greenThreshold = fairOdds * 1.10;
+
+            // Update cards
+            document.getElementById('edgeValue').textContent = (edge * 100 >= 0 ? '+' : '') + (edge * 100).toFixed(2) + '%';
+            document.getElementById('fairOddsValue').textContent = fairOdds.toFixed(2);
+            document.getElementById('fullKellyValue').textContent = (kellyFull * 100).toFixed(1) + '%';
+            document.getElementById('fullKellyAmount').textContent = '= ' + (bankroll * kellyFull).toFixed(2) + ' TL';
+            document.getElementById('quarterKellyValue').textContent = (kellyQuarter * 100).toFixed(2) + '%';
+            document.getElementById('quarterKellyAmount').textContent = '= ' + (bankroll * kellyQuarter).toFixed(2) + ' TL';
+
+            // Edge card color
+            document.getElementById('edgeCard').className = 'result-card ' + (edge > 0 ? 'green' : 'red');
+
+            // Zone indicator
+            const zoneIndicator = document.getElementById('zoneIndicator');
+            if (odds >= greenThreshold) {
+                zoneIndicator.textContent = '🟢 GREEN - BET!';
+                zoneIndicator.className = 'zone-indicator zone-green';
+            } else if (odds >= fairOdds) {
+                zoneIndicator.textContent = '🟡 YELLOW - CONSIDER';
+                zoneIndicator.className = 'zone-indicator zone-yellow';
+            } else {
+                zoneIndicator.textContent = '🔴 RED - PASS';
+                zoneIndicator.className = 'zone-indicator zone-red';
+            }
+
+            // Threshold table
+            document.getElementById('greenRange').textContent = '≥ ' + greenThreshold.toFixed(2);
+            document.getElementById('yellowRange').textContent = fairOdds.toFixed(2) + ' - ' + greenThreshold.toFixed(2);
+            document.getElementById('redRange').textContent = '< ' + fairOdds.toFixed(2);
+
+            // Recommendation
+            const recTitle = document.getElementById('kellyRecTitle');
+            const recText = document.getElementById('kellyRecText');
+            if (edge > 0) {
+                recTitle.textContent = '✅ BET ' + (bankroll * kellyQuarter).toFixed(2) + ' TL (1/4 Kelly)';
+                recTitle.className = 'text-success';
+                recText.textContent = 'On odds ' + odds.toFixed(2) + ' with ' + (prob * 100).toFixed(0) + '% probability';
+            } else {
+                recTitle.textContent = '❌ DO NOT BET - No Edge';
+                recTitle.className = 'text-danger';
+                recText.textContent = 'Need odds ≥ ' + fairOdds.toFixed(2) + ' for value';
+            }
+        }
+
+        // Initialize
+        updateKelly();
+
+        // ===== LIVE MATCH FUNCTIONS =====
+        let liveState = {
+            currentData: null,
+            autoRefreshInterval: null,
+            matchId: null
+        };
+
+        async function fetchLiveData() {
+            const matchId = document.getElementById('liveMatchId').value.trim();
+            if (!matchId) {
+                alert('Please enter a Match ID');
+                return;
+            }
+
+            liveState.matchId = matchId;
+            document.getElementById('liveLoading').style.display = 'block';
+            document.getElementById('liveResults').style.display = 'none';
+            document.getElementById('liveError').style.display = 'none';
+
+            // Determine API endpoint based on sport
+            const endpoint = homeState.sport === 'basketball'
+                ? `/api/live/basketball/${matchId}`
+                : `/api/live/${matchId}`;
+
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                
+                document.getElementById('liveLoading').style.display = 'none';
+
+                if (data.success) {
+                    liveState.currentData = data;
+                    displayLiveData(data);
+                    document.getElementById('lastUpdate').textContent = 'Updated: ' + new Date().toLocaleTimeString();
+                } else {
+                    document.getElementById('liveError').style.display = 'block';
+                    document.getElementById('liveErrorMessage').textContent = data.error;
+                }
+            } catch (err) {
+                document.getElementById('liveLoading').style.display = 'none';
+                document.getElementById('liveError').style.display = 'block';
+                document.getElementById('liveErrorMessage').textContent = err.message;
+            }
+        }
+
+        function displayLiveData(data) {
+            document.getElementById('liveResults').style.display = 'block';
+
+            // Score header
+            document.getElementById('liveHomeTeam').textContent = data.teams.home.name;
+            document.getElementById('liveAwayTeam').textContent = data.teams.away.name;
+            document.getElementById('liveScore').textContent = `${data.score.home} - ${data.score.away}`;
+            
+            const statusBadge = document.getElementById('liveStatus');
+            statusBadge.textContent = data.status.description;
+            statusBadge.className = 'badge ' + (data.status.type === 'inprogress' ? 'bg-danger' : 'bg-secondary');
+
+            // xG
+            const homeXg = data.shotmap?.home?.xg || 0;
+            const awayXg = data.shotmap?.away?.xg || 0;
+            document.getElementById('liveHomeXg').textContent = homeXg.toFixed(2);
+            document.getElementById('liveAwayXg').textContent = awayXg.toFixed(2);
+            document.getElementById('liveHomeShots').textContent = data.shotmap?.home?.shots || 0;
+            document.getElementById('liveAwayShots').textContent = data.shotmap?.away?.shots || 0;
+
+            const totalXg = homeXg + awayXg || 1;
+            document.getElementById('xgProgressHome').style.width = ((homeXg / totalXg) * 100) + '%';
+            document.getElementById('xgProgressAway').style.width = ((awayXg / totalXg) * 100) + '%';
+
+            // Stats table
+            const statsHtml = [];
+            const keyStats = ['ballPossession', 'expectedGoals', 'totalShotsOnGoal', 'shotsOnGoal', 'cornerKicks', 'fouls', 'yellowCards'];
+            for (const key of keyStats) {
+                if (data.statistics[key]) {
+                    const s = data.statistics[key];
+                    statsHtml.push(`<tr><td>${s.home}</td><td class="text-center">${s.name}</td><td class="text-end">${s.away}</td></tr>`);
+                }
+            }
+            document.querySelector('#liveStatsTable tbody').innerHTML = statsHtml.join('');
+
+            // Incidents
+            let incidentsHtml = '';
+            for (const inc of data.incidents) {
+                const side = inc.isHome ? data.teams.home.shortName : data.teams.away.shortName;
+                if (inc.type === 'goal') {
+                    incidentsHtml += `<div class="mb-2">⚽ <strong>${inc.minute}'</strong> GOAL (${side}): ${inc.player} [${inc.homeScore}-${inc.awayScore}]</div>`;
+                } else if (inc.type === 'card') {
+                    const icon = inc.cardType === 'yellow' ? '🟨' : '🟥';
+                    incidentsHtml += `<div class="mb-2">${icon} <strong>${inc.minute}'</strong> ${inc.player}</div>`;
+                } else if (inc.type === 'substitution') {
+                    incidentsHtml += `<div class="mb-2">🔄 <strong>${inc.minute}'</strong> ${inc.playerOut} → ${inc.playerIn}</div>`;
+                }
+            }
+            document.getElementById('liveIncidents').innerHTML = incidentsHtml || '<span class="text-muted">No incidents yet</span>';
+
+            // Momentum
+            document.getElementById('homePressure').textContent = data.momentum?.home_pressure_minutes || 0;
+            document.getElementById('awayPressure').textContent = data.momentum?.away_pressure_minutes || 0;
+            const momentumBadge = document.getElementById('momentumBadge');
+            const currentSide = data.momentum?.current_side || 'neutral';
+            momentumBadge.textContent = currentSide.toUpperCase();
+            momentumBadge.className = 'badge ' + (currentSide === 'home' ? 'bg-primary' : currentSide === 'away' ? 'bg-secondary' : 'bg-light text-dark');
+
+            // Live Odds
+            let oddsHtml = '';
+            if (data.odds['1x2']) {
+                oddsHtml += '<div class="col-md-4"><h6>1X2</h6>';
+                for (const [name, odd] of Object.entries(data.odds['1x2'])) {
+                    const arrow = odd.change > 0 ? '↑' : (odd.change < 0 ? '↓' : '');
+                    const color = odd.change > 0 ? 'text-success' : (odd.change < 0 ? 'text-danger' : '');
+                    oddsHtml += `<div>${name}: <strong>${odd.fractional}</strong> <span class="${color}">${arrow}</span></div>`;
+                }
+                oddsHtml += '</div>';
+            }
+            if (data.odds['nextGoal']) {
+                oddsHtml += '<div class="col-md-4"><h6>Next Goal</h6>';
+                for (const [name, odd] of Object.entries(data.odds['nextGoal'])) {
+                    const arrow = odd.change > 0 ? '↑' : (odd.change < 0 ? '↓' : '');
+                    const color = odd.change > 0 ? 'text-success' : (odd.change < 0 ? 'text-danger' : '');
+                    oddsHtml += `<div>${name}: <strong>${odd.fractional}</strong> <span class="${color}">${arrow}</span></div>`;
+                }
+                oddsHtml += '</div>';
+            }
+            if (data.odds['goals']) {
+                oddsHtml += '<div class="col-md-4"><h6>Goals O/U</h6>';
+                for (const [name, odd] of Object.entries(data.odds['goals'])) {
+                    const arrow = odd.change > 0 ? '↑' : (odd.change < 0 ? '↓' : '');
+                    const color = odd.change > 0 ? 'text-success' : (odd.change < 0 ? 'text-danger' : '');
+                    oddsHtml += `<div>${name}: <strong>${odd.fractional}</strong> <span class="${color}">${arrow}</span></div>`;
+                }
+                oddsHtml += '</div>';
+            }
+            document.getElementById('liveOddsContainer').innerHTML = oddsHtml || '<div class="col-12 text-muted">No odds available</div>';
+
+            // Prompt
+            document.getElementById('livePromptContent').innerHTML = `<pre>${escapeHtml(data.prompt || 'No prompt generated')}</pre>`;
+        }
+
+        function startAutoRefresh() {
+            if (!liveState.matchId) {
+                alert('First fetch live data for a match');
+                return;
+            }
+            
+            document.getElementById('btnAutoRefresh').style.display = 'none';
+            document.getElementById('btnStopRefresh').style.display = 'inline-block';
+            
+            liveState.autoRefreshInterval = setInterval(() => {
+                fetchLiveData();
+            }, 30000); // 30 seconds
+        }
+
+        function stopAutoRefresh() {
+            if (liveState.autoRefreshInterval) {
+                clearInterval(liveState.autoRefreshInterval);
+                liveState.autoRefreshInterval = null;
+            }
+            document.getElementById('btnAutoRefresh').style.display = 'inline-block';
+            document.getElementById('btnStopRefresh').style.display = 'none';
+        }
+
+        function copyLivePrompt() {
+            if (liveState.currentData?.prompt) {
+                navigator.clipboard.writeText(liveState.currentData.prompt).then(() => {
+                    alert('Live prompt copied to clipboard!');
+                });
+            }
+        }
+
+        function downloadLivePrompt() {
+            if (liveState.currentData?.prompt) {
+                const blob = new Blob([liveState.currentData.prompt], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `live_prompt_${liveState.matchId}.txt`;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+    </script>
+</body>
+
+</html>

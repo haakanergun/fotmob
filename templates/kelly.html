@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Kelly Calculator - Football Betting Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --success: #34a853;
+            --warning: #fbbc04;
+            --danger: #ea4335;
+            --dark: #202124;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 0.75rem 1.5rem !important;
+            border-radius: 8px;
+            margin: 0 0.25rem;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary);
+            color: white !important;
+        }
+
+        .main-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin: 2rem auto;
+            max-width: 1200px;
+            padding: 2rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-control,
+        .form-range {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.1);
+        }
+
+        .result-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .result-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .result-card.yellow {
+            background: linear-gradient(135deg, #f5af19 0%, #f12711 100%);
+            color: white;
+        }
+
+        .result-card.red {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+        }
+
+        .result-card.blue {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .zone-indicator {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .zone-green {
+            background: var(--success);
+            color: white;
+        }
+
+        .zone-yellow {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .zone-red {
+            background: var(--danger);
+            color: white;
+        }
+
+        .threshold-table {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .threshold-table th {
+            width: 80px;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .recommendation-box h3 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .input-group-text {
+            border: 2px solid #e0e0e0;
+            background: var(--light-bg);
+        }
+
+        .value-display {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="/">⚽ Football Betting Analyzer</a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link {{ 'active' if active_tab == 'analyzer' else '' }}" href="/">📊 Match Analyzer</a>
+                <a class="nav-link {{ 'active' if active_tab == 'kelly' else '' }}" href="/kelly">🎰 Kelly
+                    Calculator</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="text-center mb-4">
+            <h1>🎰 Kelly Criterion Calculator</h1>
+            <p class="text-muted">Calculate optimal bet sizing based on your edge</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="card p-4 mb-4">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">📊 Your Probability (%)</label>
+                    <div class="slider-label">
+                        <small class="text-muted">1%</small>
+                        <span class="value-display" id="probDisplay">55%</span>
+                        <small class="text-muted">99%</small>
+                    </div>
+                    <input type="range" class="form-range" id="probability" min="1" max="99" value="55"
+                        oninput="updateCalculation()">
+                    <div class="input-group mt-2">
+                        <input type="number" class="form-control text-center" id="probInput" value="55" min="1" max="99"
+                            oninput="syncProbSlider()">
+                        <span class="input-group-text">%</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">💰 Market Odds (Decimal)</label>
+                    <div class="slider-label">
+                        <small class="text-muted">1.10</small>
+                        <span class="value-display" id="oddsDisplay">2.00</span>
+                        <small class="text-muted">20.00</small>
+                    </div>
+                    <input type="range" class="form-range" id="odds" min="1.10" max="20" step="0.05" value="2.00"
+                        oninput="updateCalculation()">
+                    <div class="input-group mt-2">
+                        <input type="number" class="form-control text-center" id="oddsInput" value="2.00" min="1.01"
+                            max="100" step="0.01" oninput="syncOddsSlider()">
+                        <span class="input-group-text">odds</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">🏦 Bankroll (TL)</label>
+                    <div class="slider-label">
+                        <small class="text-muted">100</small>
+                        <span class="value-display" id="bankrollDisplay">1,000 TL</span>
+                        <small class="text-muted">100,000</small>
+                    </div>
+                    <input type="range" class="form-range" id="bankroll" min="100" max="100000" step="100" value="1000"
+                        oninput="updateCalculation()">
+                    <div class="input-group mt-2">
+                        <input type="number" class="form-control text-center" id="bankrollInput" value="1000" min="100"
+                            step="100" oninput="syncBankrollSlider()">
+                        <span class="input-group-text">TL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="result-card" id="edgeCard">
+                    <h2 id="edgeValue">+5.00%</h2>
+                    <p class="mb-0">Edge</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="result-card blue">
+                    <h2 id="fairOddsValue">1.82</h2>
+                    <p class="mb-0">Fair Odds</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="result-card blue">
+                    <h2 id="fullKellyValue">10.0%</h2>
+                    <p class="mb-0">Full Kelly</p>
+                    <small id="fullKellyAmount">= 100 TL</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="result-card green">
+                    <h2 id="quarterKellyValue">2.5%</h2>
+                    <p class="mb-0">1/4 Kelly ⭐</p>
+                    <small id="quarterKellyAmount">= 25 TL</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zone Indicator -->
+        <div class="text-center mb-4">
+            <p class="mb-2">Current odds zone:</p>
+            <div class="zone-indicator" id="zoneIndicator">🟢 GREEN - BET!</div>
+        </div>
+
+        <!-- Threshold Table -->
+        <div class="threshold-table mb-4">
+            <h5 class="mb-3">🚦 Odds Thresholds</h5>
+            <table class="table table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>Zone</th>
+                        <th>Odds Range</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="table-success">
+                        <td>🟢 Green</td>
+                        <td id="greenRange">≥ 2.00</td>
+                        <td><strong>BET</strong> with confidence</td>
+                    </tr>
+                    <tr class="table-warning">
+                        <td>🟡 Yellow</td>
+                        <td id="yellowRange">1.82 - 2.00</td>
+                        <td>Consider small stake</td>
+                    </tr>
+                    <tr class="table-danger">
+                        <td>🔴 Red</td>
+                        <td id="redRange">&lt; 1.82</td>
+                        <td><strong>PASS</strong> - No value</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Recommendation Box -->
+        <div class="recommendation-box" id="recommendationBox">
+            <h3 id="recommendationTitle">✅ BET 25.00 TL</h3>
+            <p id="recommendationText">1/4 Kelly on odds 2.00 with 55% probability</p>
+        </div>
+
+        <!-- Detailed Table -->
+        <div class="card mt-4 p-4">
+            <h5>📋 Detailed Breakdown</h5>
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td>Your Probability</td>
+                        <td class="text-end fw-bold" id="detailProb">55%</td>
+                    </tr>
+                    <tr>
+                        <td>Market Odds</td>
+                        <td class="text-end fw-bold" id="detailOdds">2.00</td>
+                    </tr>
+                    <tr>
+                        <td>Implied Probability</td>
+                        <td class="text-end fw-bold" id="detailImplied">50%</td>
+                    </tr>
+                    <tr>
+                        <td>Edge</td>
+                        <td class="text-end fw-bold" id="detailEdge">+5.00%</td>
+                    </tr>
+                    <tr>
+                        <td>Fair Odds</td>
+                        <td class="text-end fw-bold" id="detailFairOdds">1.82</td>
+                    </tr>
+                    <tr class="table-light">
+                        <td>Full Kelly Stake</td>
+                        <td class="text-end fw-bold" id="detailFullKelly">10% = 100 TL</td>
+                    </tr>
+                    <tr class="table-light">
+                        <td>1/2 Kelly Stake</td>
+                        <td class="text-end fw-bold" id="detailHalfKelly">5% = 50 TL</td>
+                    </tr>
+                    <tr class="table-success">
+                        <td><strong>1/4 Kelly Stake (Recommended)</strong></td>
+                        <td class="text-end fw-bold" id="detailQuarterKelly">2.5% = 25 TL</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function syncProbSlider() {
+            const val = parseFloat(document.getElementById('probInput').value) || 55;
+            document.getElementById('probability').value = Math.min(99, Math.max(1, val));
+            updateCalculation();
+        }
+
+        function syncOddsSlider() {
+            const val = parseFloat(document.getElementById('oddsInput').value) || 2.0;
+            document.getElementById('odds').value = Math.min(20, Math.max(1.1, val));
+            updateCalculation();
+        }
+
+        function syncBankrollSlider() {
+            const val = parseFloat(document.getElementById('bankrollInput').value) || 1000;
+            document.getElementById('bankroll').value = Math.min(100000, Math.max(100, val));
+            updateCalculation();
+        }
+
+        function updateCalculation() {
+            const prob = parseFloat(document.getElementById('probability').value) / 100;
+            const odds = parseFloat(document.getElementById('odds').value);
+            const bankroll = parseFloat(document.getElementById('bankroll').value);
+
+            // Update displays
+            document.getElementById('probDisplay').textContent = (prob * 100).toFixed(0) + '%';
+            document.getElementById('probInput').value = (prob * 100).toFixed(0);
+            document.getElementById('oddsDisplay').textContent = odds.toFixed(2);
+            document.getElementById('oddsInput').value = odds.toFixed(2);
+            document.getElementById('bankrollDisplay').textContent = bankroll.toLocaleString() + ' TL';
+            document.getElementById('bankrollInput').value = bankroll;
+
+            // Calculations
+            const impliedProb = 1 / odds;
+            const edge = prob - impliedProb;
+            const fairOdds = 1 / prob;
+
+            // Kelly
+            const b = odds - 1;
+            const q = 1 - prob;
+            let kellyFull = (b * prob - q) / b;
+            kellyFull = Math.max(0, kellyFull);
+            const kellyHalf = kellyFull * 0.5;
+            const kellyQuarter = kellyFull * 0.25;
+
+            // Thresholds
+            const greenThreshold = fairOdds * 1.10;
+
+            // Update cards
+            document.getElementById('edgeValue').textContent = (edge * 100 >= 0 ? '+' : '') + (edge * 100).toFixed(2) + '%';
+            document.getElementById('fairOddsValue').textContent = fairOdds.toFixed(2);
+            document.getElementById('fullKellyValue').textContent = (kellyFull * 100).toFixed(1) + '%';
+            document.getElementById('fullKellyAmount').textContent = '= ' + (bankroll * kellyFull).toFixed(2) + ' TL';
+            document.getElementById('quarterKellyValue').textContent = (kellyQuarter * 100).toFixed(2) + '%';
+            document.getElementById('quarterKellyAmount').textContent = '= ' + (bankroll * kellyQuarter).toFixed(2) + ' TL';
+
+            // Edge card color
+            const edgeCard = document.getElementById('edgeCard');
+            edgeCard.className = 'result-card ' + (edge > 0 ? 'green' : 'red');
+
+            // Zone indicator
+            const zoneIndicator = document.getElementById('zoneIndicator');
+            let zone, zoneClass;
+            if (odds >= greenThreshold) {
+                zone = '🟢 GREEN - BET!';
+                zoneClass = 'zone-green';
+            } else if (odds >= fairOdds) {
+                zone = '🟡 YELLOW - CONSIDER';
+                zoneClass = 'zone-yellow';
+            } else {
+                zone = '🔴 RED - PASS';
+                zoneClass = 'zone-red';
+            }
+            zoneIndicator.textContent = zone;
+            zoneIndicator.className = 'zone-indicator ' + zoneClass;
+
+            // Threshold table
+            document.getElementById('greenRange').textContent = '≥ ' + greenThreshold.toFixed(2);
+            document.getElementById('yellowRange').textContent = fairOdds.toFixed(2) + ' - ' + greenThreshold.toFixed(2);
+            document.getElementById('redRange').textContent = '< ' + fairOdds.toFixed(2);
+
+            // Recommendation
+            const recBox = document.getElementById('recommendationBox');
+            const recTitle = document.getElementById('recommendationTitle');
+            const recText = document.getElementById('recommendationText');
+
+            if (edge > 0) {
+                const stakeAmount = (bankroll * kellyQuarter).toFixed(2);
+                recBox.style.background = 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)';
+                recTitle.textContent = '✅ BET ' + stakeAmount + ' TL';
+                recText.textContent = '1/4 Kelly on odds ' + odds.toFixed(2) + ' with ' + (prob * 100).toFixed(0) + '% probability';
+            } else {
+                recBox.style.background = 'linear-gradient(135deg, #eb3349 0%, #f45c43 100%)';
+                recTitle.textContent = '❌ DO NOT BET';
+                recText.textContent = 'No edge! Need odds ≥ ' + fairOdds.toFixed(2) + ' for value';
+            }
+
+            // Detailed table
+            document.getElementById('detailProb').textContent = (prob * 100).toFixed(1) + '%';
+            document.getElementById('detailOdds').textContent = odds.toFixed(2);
+            document.getElementById('detailImplied').textContent = (impliedProb * 100).toFixed(1) + '%';
+            document.getElementById('detailEdge').textContent = (edge * 100 >= 0 ? '+' : '') + (edge * 100).toFixed(2) + '%';
+            document.getElementById('detailFairOdds').textContent = fairOdds.toFixed(2);
+            document.getElementById('detailFullKelly').textContent = (kellyFull * 100).toFixed(1) + '% = ' + (bankroll * kellyFull).toFixed(2) + ' TL';
+            document.getElementById('detailHalfKelly').textContent = (kellyHalf * 100).toFixed(2) + '% = ' + (bankroll * kellyHalf).toFixed(2) + ' TL';
+            document.getElementById('detailQuarterKelly').textContent = (kellyQuarter * 100).toFixed(2) + '% = ' + (bankroll * kellyQuarter).toFixed(2) + ' TL';
+        }
+
+        // Initial calculation
+        updateCalculation();
+    </script>
+</body>
+
+</html>

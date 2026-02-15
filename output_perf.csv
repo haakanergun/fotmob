@@ -1,0 +1,62 @@
+event_id,event_start_ts,home_team_name,away_team_name,home_score,away_score,graph_mean_value,graph_pos_share
+event_id,event_start_ts,home_team_name,away_team_name,home_score,away_score,graph_mean_value,graph_pos_share
+14025083,1755948600,Manchester City,Tottenham Hotspur,0,2,5.065,0.6367
+14025115,1756562400,Tottenham Hotspur,Bournemouth,0,1,-8.413,0.3345
+14025148,1757781000,West Ham United,Tottenham Hotspur,0,3,-15.348,0.2024
+14566827,1758049200,Tottenham Hotspur,Villarreal,1,0,6.196,0.6795
+14025157,1758376800,Brighton & Hove Albion,Tottenham Hotspur,2,2,-13.717,0.2324
+14598943,1758739500,Tottenham Hotspur,Doncaster Rovers,3,0,8.913,0.6743
+14025208,1758999600,Tottenham Hotspur,Wolverhampton,1,1,6.076,0.627
+14566843,1759258800,Bodø/Glimt,Tottenham Hotspur,2,2,6.304,0.6417
+14025225,1759577400,Leeds United,Tottenham Hotspur,1,2,10.761,0.723
+14025249,1760878800,Tottenham Hotspur,Aston Villa,1,2,0.63,0.5188
+14566927,1761159600,AS Monaco,Tottenham Hotspur,0,0,10.576,0.7025
+14025263,1761496200,Everton,Tottenham Hotspur,0,3,7.315,0.6479
+14763684,1761768000,Newcastle United,Tottenham Hotspur,2,0,4.011,0.5845
+14025289,1762018200,Tottenham Hotspur,Chelsea,0,1,-9.402,0.2758
+14566829,1762286400,Tottenham Hotspur,FC København,4,0,9.565,0.7045
+14025057,1762605000,Tottenham Hotspur,Manchester United,2,2,4.946,0.627
+14025066,1763915400,Arsenal,Tottenham Hotspur,4,1,20.62,0.9087
+14566658,1764187200,Paris Saint-Germain,Tottenham Hotspur,5,3,5.652,0.6224
+14025117,1764446400,Tottenham Hotspur,Fulham,1,2,14.348,0.778
+14025141,1764706500,Newcastle United,Tottenham Hotspur,2,2,16.37,0.7597
+14025177,1765033200,Tottenham Hotspur,Brentford,2,0,11.728,0.7534
+14566828,1765310400,Tottenham Hotspur,SK Slavia Praha,3,0,7.609,0.6604
+14025204,1765720800,Nottingham Forest,Tottenham Hotspur,3,0,7.739,0.6967
+14025230,1766251800,Tottenham Hotspur,Liverpool,1,2,-11.88,0.2735
+14025242,1766939400,Crystal Palace,Tottenham Hotspur,0,1,12.848,0.7844
+14025256,1767297600,Brentford,Tottenham Hotspur,0,0,7.717,0.69
+14025290,1767538800,Tottenham Hotspur,Sunderland,1,1,-1.348,0.4735
+14025015,1767814200,Bournemouth,Tottenham Hotspur,3,2,-13.543,0.2201
+15197271,1768067100,Tottenham Hotspur,Aston Villa,1,2,-3.946,0.4296
+14025089,1768662000,Tottenham Hotspur,West Ham United,1,2,15.087,0.7663
+12436538,1748185200,Ipswich Town,West Ham United,1,3,0.467,0.5118
+14111178,1752930000,Grasshopper Club Zürich,West Ham United,1,3,,
+13755477,1753570800,Manchester United,West Ham United,2,1,,
+14186838,1753914600,West Ham United,Everton,2,1,,
+13755481,1754244000,Bournemouth,West Ham United,0,2,,
+14130307,1754748000,West Ham United,Lille,6,5,,
+14025038,1755352800,Sunderland,West Ham United,3,0,-6.835,0.3644
+14025088,1755889200,West Ham United,Chelsea,1,5,-8.326,0.3202
+14425852,1756233000,Wolverhampton,West Ham United,3,2,10.717,0.7505
+14025109,1756645200,Nottingham Forest,West Ham United,0,3,4.435,0.6026
+14025148,1757781000,West Ham United,Tottenham Hotspur,0,3,-15.348,0.2024
+14025175,1758376800,West Ham United,Crystal Palace,1,2,-1.859,0.4552
+14311407,1759172400,Everton,West Ham United,1,1,5.033,0.6036
+14025214,1759586400,Arsenal,West Ham United,2,0,20.424,0.8865
+14504827,1760986800,West Ham United,Brentford,0,2,-21.424,0.1479
+14025265,1761332400,Leeds United,West Ham United,2,1,-4.837,0.3921
+14025291,1762092000,West Ham United,Newcastle United,3,1,-3.141,0.4425
+14025060,1762614000,West Ham United,Burnley,3,2,-3.337,0.4217
+14025063,1763823600,Bournemouth,West Ham United,2,2,32.152,0.9262
+14025120,1764511500,West Ham United,Liverpool,0,2,-7.989,0.3208
+14025150,1764878400,Manchester United,West Ham United,1,1,11.815,0.7241
+14025159,1765116000,Brighton & Hove Albion,West Ham United,1,1,9.989,0.7142
+14025210,1765720800,West Ham United,Aston Villa,2,3,-1.141,0.4703
+14025226,1766242800,Manchester City,West Ham United,3,0,19.174,0.8841
+14025252,1766847600,West Ham United,Fulham,0,1,-6.275,0.3401
+14025272,1767123000,West Ham United,Brighton & Hove Albion,2,2,-10.87,0.2729
+14025292,1767452400,Wolverhampton,West Ham United,3,0,-5.815,0.3875
+14025055,1767729600,West Ham United,Nottingham Forest,1,2,-2.902,0.4482
+15197268,1768141800,West Ham United,Queens Park Rangers,2,1,12.871,0.7969
+14025089,1768662000,Tottenham Hotspur,West Ham United,1,2,15.087,0.7663

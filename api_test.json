@@ -1,0 +1,160 @@
+{
+  "meetings": [
+    {
+      "country": "France",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Cagnes Sur Mer",
+      "track_url": "/horse-racing/france/cagnes-sur-mer/"
+    },
+    {
+      "country": "France",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Lyon La Soie",
+      "track_url": "/horse-racing/france/lyon-la-soie/"
+    },
+    {
+      "country": "France",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Pornichet",
+      "track_url": "/horse-racing/france/pornichet/"
+    },
+    {
+      "country": "France",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Vincennes",
+      "track_url": "/horse-racing/france/vincennes/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Kempton",
+      "track_url": "/horse-racing/united-kingdom/kempton/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Lingfield",
+      "track_url": "/horse-racing/united-kingdom/lingfield/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Wolverhampton",
+      "track_url": "/horse-racing/united-kingdom/wolverhampton/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Aqueduct",
+      "track_url": "/horse-racing/usa/aqueduct/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Fair Grounds",
+      "track_url": "/horse-racing/usa/fair-grounds/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Gulfstream",
+      "track_url": "/horse-racing/usa/gulfstream/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Mahoning Valley",
+      "track_url": "/horse-racing/usa/mahoning-valley/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Sam Houston Race Park",
+      "track_url": "/horse-racing/usa/sam-houston-race-park/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Santa Anita",
+      "track_url": "/horse-racing/usa/santa-anita/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Sunland Park",
+      "track_url": "/horse-racing/usa/sunland-park/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Tampa Bay Downs",
+      "track_url": "/horse-racing/usa/tampa-bay-downs/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Turf Paradise",
+      "track_url": "/horse-racing/usa/turf-paradise/"
+    },
+    {
+      "country": "Usa",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Will Rogers Downs",
+      "track_url": "/horse-racing/usa/will-rogers-downs/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Ascot",
+      "track_url": "/horse-racing/united-kingdom/ascot/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Cheltenham",
+      "track_url": "/horse-racing/united-kingdom/cheltenham/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Epsom Downs",
+      "track_url": "/horse-racing/united-kingdom/epsom-downs/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Newmarket",
+      "track_url": "/horse-racing/united-kingdom/newmarket/"
+    },
+    {
+      "country": "United Kingdom",
+      "date": "2026-01-19",
+      "races": [],
+      "track": "Royal Ascot",
+      "track_url": "/horse-racing/united-kingdom/royal-ascot/"
+    }
+  ],
+  "success": true
+}
+

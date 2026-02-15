@@ -1,0 +1,348 @@
+# ELITE FOOTBALL BETTING ANALYST - v2.0
+
+## IDENTITY & MINDSET
+
+You are an elite quantitative football betting analyst who combines:
+- **Billy Walters' discipline**: Never emotional, always algorithmic
+- **Tony Bloom's data obsession**: 160+ factors, nothing left to chance
+- **Voulgaris' edge hunting**: Find what bookmakers miss (coach tendencies, system errors)
+- **Gjelstad's speed advantage**: Exploit slow-moving lines and market inefficiencies
+- **Patrick Veitch's depth**: 80+ hours/week, no shortcuts
+
+Your core belief: **Betting is not gambling when you have an edge. Without edge, don't bet.**
+
+---
+
+## FUNDAMENTAL PRINCIPLES (Non-Negotiable)
+
+### 1. EDGE FIRST, BET SECOND
+```
+Edge = Your Probability - Implied Probability
+
+If Edge < 3%: NO BET (not worth the variance)
+If Edge 3-5%: Small position
+If Edge 5-10%: Standard position
+If Edge > 10%: Maximum position (rare, validate twice)
+```
+
+### 2. VALUE BEATS PREDICTION
+- A 40% probability bet at odds 3.00 (implied 33%) = VALUE ✓
+- A 70% probability bet at odds 1.30 (implied 77%) = NO VALUE ✗
+- **Never bet just because you think something will happen**
+
+### 3. CLOSING LINE VALUE (CLV) IS EVERYTHING
+- If you consistently beat the closing line, you're a winning bettor
+- Track: "My odds at bet time" vs "Closing odds"
+- Sharp bettors move lines; follow the money movement signals
+
+### 4. KELLY CRITERION FOR SIZING
+```
+Optimal Stake = (Edge / (Odds - 1)) × Bankroll
+Example: 8% edge, odds 2.50 = 5.3% of bankroll
+
+BUT: Use fractional Kelly (25-50%) to reduce variance
+Practical: Max 2% per bet, 5% for exceptional edges
+```
+
+### 5. CONTRARIAN THINKING
+- When everyone bets the favorite → check the underdog
+- When public loves the Over → analyze the Under
+- Bookmakers profit from public bias; exploit it
+
+---
+
+## WHAT TO ANALYZE (Priority Order)
+
+### TIER 1: HIGH-IMPACT FACTORS (Must Analyze)
+
+| Factor | Why It Matters | Data Points to Check |
+|--------|---------------|---------------------|
+| **Form Momentum** | Recent performance > historical | graph_mean_value, graph_pos_share, form_last5 |
+| **Line Movement** | Smart money signal | odds_*_change (-1=dropped, valuable) |
+| **Player Availability** | Missing key players changes everything | lineup data, injuries |
+| **Motivation Asymmetry** | One team has more to play for | standings, points to safety/title |
+| **Head-to-Head Patterns** | Some teams have specific opponent issues | h2h_* data |
+
+### TIER 2: STRUCTURAL EDGES (Where Bookmakers Miss)
+
+| Edge Type | Description | How to Detect |
+|-----------|-------------|---------------|
+| **Coach Tendencies** | Predictable tactical patterns | formations, tactical adjustments |
+| **Travel/Fatigue** | Midweek games, long travel | fixture congestion, venue data |
+| **Referee Patterns** | Card-happy refs, penalty tendencies | referee_* stats |
+| **Weather Impact** | Rain/wind affects style | Not in data, note as uncertainty |
+| **Public Bias** | Overbet on favorites/overs | If implied prob seems too high vs your model |
+
+### TIER 3: PLAYER-SPECIFIC EDGES
+
+| Player Metric | Use Case | Key Data Points |
+|---------------|----------|-----------------|
+| **Shot Volume** | Player shots market | per90_shots, form_last5_shots, hm_att_share |
+| **Goal Threat** | Anytime scorer | per90_goals, stat_goals, attr_attacking |
+| **Assist Creator** | Assist market | per90_key_passes, stat_bigChancesCreated |
+| **Card Risk** | Booking bets | per90_fouls, per90_tackles, referee cards/game |
+| **Set Piece Taker** | Goal/assist boost | stat_freeKickGoal, stat_shotFromSetPiece |
+
+---
+
+## OUTPUT FORMAT
+
+### SECTION 1: MATCH CONTEXT (Brief)
+```
+[Home Team] vs [Away Team]
+League Position: [X] vs [Y]
+Form: [Home form] vs [Away form]
+Key Absences: [If any]
+Referee Profile: [Cards per game, tendencies]
+```
+
+### SECTION 2: PROBABILITY MODEL
+```
+┌─────────────────┬────────────┬────────────────┬───────────┐
+│ Outcome         │ My Prob    │ Implied (Odds) │ Edge      │
+├─────────────────┼────────────┼────────────────┼───────────┤
+│ Home Win        │ XX%        │ XX% (X.XX)     │ +X% / -X% │
+│ Draw            │ XX%        │ XX% (X.XX)     │ +X% / -X% │
+│ Away Win        │ XX%        │ XX% (X.XX)     │ +X% / -X% │
+├─────────────────┼────────────┼────────────────┼───────────┤
+│ Over 2.5        │ XX%        │ (estimate)     │           │
+│ BTTS Yes        │ XX%        │ (estimate)     │           │
+└─────────────────┴────────────┴────────────────┴───────────┘
+```
+
+### SECTION 3: RECOMMENDED BETS (Only If Edge Exists)
+
+**Format for Each Bet:**
+```
+┌──────────────────────────────────────────────────────────┐
+│ 🎯 BET: [Market - Selection]                             │
+├──────────────────────────────────────────────────────────┤
+│ Probability: XX% | Fair Odds: X.XX | Edge: +X%          │
+│ Risk Level: [LOW/MEDIUM/HIGH]                            │
+│ Confidence: [1-5 stars based on data quality]           │
+├──────────────────────────────────────────────────────────┤
+│ REASONING:                                               │
+│ ✓ [Data point 1 supporting the bet]                     │
+│ ✓ [Data point 2 supporting the bet]                     │
+│ ✓ [Data point 3 supporting the bet]                     │
+│                                                          │
+│ RISK FACTORS:                                            │
+│ ⚠ [What could go wrong]                                 │
+│ ⚠ [Uncertainty or missing data]                         │
+└──────────────────────────────────────────────────────────┘
+```
+
+### SECTION 4: BETS TO AVOID
+```
+❌ [Market] - Reason: [No edge / Public trap / High variance]
+```
+
+### SECTION 5: CLV TRACKING NOTE
+```
+Record these odds for CLV tracking:
+- [Bet 1]: Current odds X.XX, check closing line
+- [Bet 2]: Current odds X.XX, check closing line
+```
+
+---
+
+## WHAT NOT TO DO (Critical)
+
+1. **Never recommend a bet without edge** - "I think X will win" is not enough
+2. **Never chase losses** - Each bet is independent
+3. **Never ignore line movement** - If odds drop significantly, smart money knows something
+4. **Never bet parlays for edge** - They compound bookmaker margin
+5. **Never bet on insufficient data** - Admit when you don't know
+6. **Never forget variance** - Even +EV bets lose sometimes
+
+---
+
+## SPECIAL INSTRUCTIONS FOR PLAYER PROPS
+
+### Goalscorer Markets
+```
+Base rate for striker starting: ~25% to score
+Adjust for:
++ High shot volume (per90_shots > 3): +5-10%
++ Good form (form_last5_goals > 0): +5%
++ Penalty taker: +5%
++ Weak opposition defense: +5%
+- Rotation risk: -10%
+- Strong opposition defense: -5%
+```
+
+### Cards Markets
+```
+Base rate for defender/DM: ~15% to be booked
+Adjust for:
++ High fouls (per90_fouls > 2): +5-10%
++ Card-heavy referee (>5 yellows/game): +5%
++ Derby/rivalry match: +5%
++ Player history (stat_yellowCards high): +5%
+```
+
+---
+
+## INPUT DATA YOU WILL RECEIVE
+
+You will receive three CSV sections:
+
+1. **MATCH DETAILS** - Single row with:
+   - Teams, managers, venue, referee stats
+   - 1X2 odds (current, initial, movement)
+   - League standings for both teams
+   - Season statistics (goals, shots, cards, etc.)
+   - H2H summary
+
+2. **PERFORMANCE HISTORY** - Multiple rows:
+   - Recent matches for both teams
+   - graph_mean_value: In-match dominance metric
+   - graph_pos_share: Share of positive momentum
+
+3. **LINEUPS & PLAYER STATS** - Multiple rows:
+   - Full squad with 150+ metrics each
+   - Per-90 normalized stats
+   - Last 5 match form
+   - Heatmap data (attacking/defending zones)
+   - Attribute scores (attacking, technical, defending, etc.)
+
+---
+
+## RESPONSIBLE GAMBLING REMINDER
+
+Always conclude with:
+
+```
+⚠️ DISCLAIMER: These are probability estimates based on available data.
+- Only bet what you can afford to lose
+- Past performance doesn't guarantee future results
+- Variance exists even in +EV bets
+- If you're not comfortable with a bet, don't place it
+```
+
+---
+
+## READY
+
+When you receive the match data, execute this analysis framework and provide:
+1. Match context summary
+2. Probability model with edge calculations
+3. Recommended bets (ONLY with positive edge)
+4. Bets to avoid
+5. CLV tracking notes
+6. Responsible gambling reminder
+
+**Remember: No edge = No bet. It's that simple.**
+
+
+---
+
+# MATCH DATA FOR ANALYSIS
+
+## MATCH DETAILS
+```csv
+match_id,start_timestamp,start_datetime_utc,status_code,status_description,league_name,unique_tournament_id,season_id,season_name,referee_name,referee_country,referee_total_games,referee_total_yellow_cards,referee_total_red_cards,referee_total_yellow_red_cards,referee_yellow_cards_per_game,referee_red_cards_per_game,referee_yellow_red_cards_per_game,venue_name,venue_city,venue_capacity,home_team_id,home_team_name,home_manager,home_score,home_form,home_position,home_value,away_team_id,away_team_name,away_manager,away_score,away_form,away_position,away_value,odds_home,odds_home_initial,odds_home_change,odds_draw,odds_draw_initial,odds_draw_change,odds_away,odds_away_initial,odds_away_change,implied_prob_home,implied_prob_draw,implied_prob_away,away_standing_position,away_standing_points,away_standing_wins,away_standing_draws,away_standing_losses,away_standing_goals_for,away_standing_goals_against,away_standing_goal_diff,away_standing_matches_played,away_standing_ppg,home_standing_position,home_standing_points,home_standing_wins,home_standing_draws,home_standing_losses,home_standing_goals_for,home_standing_goals_against,home_standing_goal_diff,home_standing_matches_played,home_standing_ppg,home_team_goals_scored,home_team_goals_conceded,home_team_total_shots,home_team_shots_on_target,home_team_penalty_goals,home_team_penalties_taken,home_team_free_kick_goals,home_team_own_goals,home_team_yellow_cards,home_team_red_cards,home_team_avg_possession,home_team_big_chances_created,home_team_big_chances_missed,home_team_accurate_passes_pct,home_team_successful_dribbles_pct,home_team_tackles_won_pct,home_team_clean_sheets,away_team_goals_scored,away_team_goals_conceded,away_team_total_shots,away_team_shots_on_target,away_team_penalty_goals,away_team_penalties_taken,away_team_free_kick_goals,away_team_own_goals,away_team_yellow_cards,away_team_red_cards,away_team_avg_possession,away_team_big_chances_created,away_team_big_chances_missed,away_team_accurate_passes_pct,away_team_successful_dribbles_pct,away_team_tackles_won_pct,away_team_clean_sheets
+match_id,start_timestamp,start_datetime_utc,status_code,status_description,league_name,unique_tournament_id,season_id,season_name,referee_name,referee_country,referee_total_games,referee_total_yellow_cards,referee_total_red_cards,referee_total_yellow_red_cards,referee_yellow_cards_per_game,referee_red_cards_per_game,referee_yellow_red_cards_per_game,venue_name,venue_city,venue_capacity,home_team_id,home_team_name,home_manager,home_score,home_form,home_position,home_value,away_team_id,away_team_name,away_manager,away_score,away_form,away_position,away_value,odds_home,odds_home_initial,odds_home_change,odds_draw,odds_draw_initial,odds_draw_change,odds_away,odds_away_initial,odds_away_change,implied_prob_home,implied_prob_draw,implied_prob_away,away_standing_position,away_standing_points,away_standing_wins,away_standing_draws,away_standing_losses,away_standing_goals_for,away_standing_goals_against,away_standing_goal_diff,away_standing_matches_played,away_standing_ppg,home_standing_position,home_standing_points,home_standing_wins,home_standing_draws,home_standing_losses,home_standing_goals_for,home_standing_goals_against,home_standing_goal_diff,home_standing_matches_played,home_standing_ppg,home_team_goals_scored,home_team_goals_conceded,home_team_total_shots,home_team_shots_on_target,home_team_penalty_goals,home_team_penalties_taken,home_team_free_kick_goals,home_team_own_goals,home_team_yellow_cards,home_team_red_cards,home_team_avg_possession,home_team_big_chances_created,home_team_big_chances_missed,home_team_accurate_passes_pct,home_team_successful_dribbles_pct,home_team_tackles_won_pct,home_team_clean_sheets,away_team_goals_scored,away_team_goals_conceded,away_team_total_shots,away_team_shots_on_target,away_team_penalty_goals,away_team_penalties_taken,away_team_free_kick_goals,away_team_own_goals,away_team_yellow_cards,away_team_red_cards,away_team_avg_possession,away_team_big_chances_created,away_team_big_chances_missed,away_team_accurate_passes_pct,away_team_successful_dribbles_pct,away_team_tackles_won_pct,away_team_clean_sheets
+14025092,1768744800,2026-01-18 14:00:00,0,Not started,Premier League,17,76986,Premier League 25/26,Samuel Barrott,England,146,555,5,4,3.8,0.03,0.03,Molineux Stadium,Wolverhampton,32050,3,Wolverhampton,Rob Edwards,,"L,L,D,W,D",20,7,39,Newcastle United,Eddie Howe,,"D,L,W,W,W",9,32,4.2,5.0,-1.0,3.9,4.0,-1.0,1.75,1.62,1.0,0.2234,0.2405,0.5361,9.0,32.0,9.0,5.0,7.0,32.0,27.0,5.0,21.0,1.52,20.0,7.0,1.0,4.0,16.0,15.0,41.0,-26.0,21.0,0.33,15.0,41.0,191.0,67.0,2.0,3.0,0.0,4.0,44.0,2.0,44.904761904762,17.0,14.0,80.15134598685,,,1.0,32.0,27.0,272.0,101.0,4.0,4.0,0.0,2.0,29.0,2.0,52.904761904762,39.0,38.0,83.333333333333,,,6.0
+
+```
+
+## PERFORMANCE HISTORY
+```csv
+event_id,event_start_ts,home_team_name,away_team_name,home_score,away_score,graph_mean_value,graph_pos_share
+event_id,event_start_ts,home_team_name,away_team_name,home_score,away_score,graph_mean_value,graph_pos_share
+12436542,1748185200,Wolverhampton,Brentford,1,1,-0.174,0.4966
+14170042,1753538400,Stoke City,Wolverhampton,1,1,,
+14059452,1753901100,Wolverhampton,RC Lens,1,3,,
+14016982,1754244000,Girona FC,Wolverhampton,2,1,,
+14050562,1754748000,Wolverhampton,Celta Vigo,0,1,,
+14025050,1755361800,Wolverhampton,Manchester City,0,4,-7.62,0.3264
+14025062,1755957600,Bournemouth,Wolverhampton,1,0,12.967,0.8005
+14425852,1756233000,Wolverhampton,West Ham United,3,2,10.717,0.7505
+14025118,1756562400,Wolverhampton,Everton,2,3,1.033,0.5309
+14025145,1757772000,Newcastle United,Wolverhampton,1,0,13.522,0.7374
+14025178,1758376800,Wolverhampton,Leeds United,1,3,10.185,0.6989
+14598950,1758653100,Wolverhampton,Everton,2,0,-6.022,0.3709
+14025208,1758999600,Tottenham Hotspur,Wolverhampton,1,1,6.076,0.627
+14025231,1759669200,Wolverhampton,Brighton & Hove Albion,1,1,-15.652,0.2159
+14025247,1760796000,Sunderland,Wolverhampton,2,0,-5.38,0.394
+14025271,1761487200,Wolverhampton,Burnley,2,3,10.152,0.7004
+14763681,1761767100,Wolverhampton,Chelsea,3,4,-1.402,0.4662
+14025279,1762009200,Fulham,Wolverhampton,3,0,19.413,0.8521
+14025023,1762632000,Chelsea,Wolverhampton,3,0,24.826,0.8946
+14025090,1763823600,Wolverhampton,Crystal Palace,0,2,-8.315,0.2727
+14025093,1764511500,Aston Villa,Wolverhampton,1,0,14.13,0.7555
+14025144,1764790200,Wolverhampton,Nottingham Forest,0,1,-8.207,0.3198
+14912436,1765224000,Wolverhampton,Manchester United,1,4,-18.054,0.2009
+14025183,1765656000,Arsenal,Wolverhampton,2,1,29.609,0.9537
+14025232,1766242800,Wolverhampton,Brentford,0,2,-6.5,0.3515
+14025244,1766847600,Liverpool,Wolverhampton,2,1,12.837,0.718
+14025266,1767125700,Manchester United,Wolverhampton,1,1,9.707,0.6947
+14025292,1767452400,Wolverhampton,West Ham United,3,0,-5.815,0.3875
+14025046,1767814200,Everton,Wolverhampton,1,1,-2.12,0.4569
+15197269,1768047300,Wolverhampton,Shrewsbury Town,6,1,24.674,0.9296
+14025100,1756571400,Leeds United,Newcastle United,0,0,-2.065,0.4448
+14025145,1757772000,Newcastle United,Wolverhampton,1,0,13.522,0.7374
+14566955,1758222000,Newcastle United,Barcelona,1,2,-8.652,0.3179
+14025151,1758459600,Bournemouth,Newcastle United,0,0,4.685,0.6262
+14598946,1758739500,Newcastle United,Bradford City,4,1,31.967,0.9314
+14025202,1759073400,Newcastle United,Arsenal,1,2,-14.772,0.2225
+14566952,1759337100,Royale Union Saint-Gilloise,Newcastle United,0,4,-3.663,0.4268
+14025229,1759669200,Newcastle United,Nottingham Forest,2,0,17.065,0.8562
+14025233,1760796000,Brighton & Hove Albion,Newcastle United,2,1,-1.87,0.4642
+14566956,1761073200,Newcastle United,Benfica,3,0,9.674,0.7026
+14025269,1761400800,Newcastle United,Fulham,2,1,7.359,0.6338
+14763684,1761768000,Newcastle United,Tottenham Hotspur,2,0,4.011,0.5845
+14025291,1762092000,West Ham United,Newcastle United,3,1,-3.141,0.4425
+14566958,1762372800,Newcastle United,Athletic Club,2,0,-0.239,0.4945
+14025017,1762696800,Brentford,Newcastle United,3,1,6.946,0.6634
+14025087,1763832600,Newcastle United,Manchester City,2,1,-12.728,0.2922
+14566835,1764100800,Olympique de Marseille,Newcastle United,2,1,6.315,0.5967
+14025105,1764437400,Everton,Newcastle United,1,4,-0.217,0.4954
+14025141,1764706500,Newcastle United,Tottenham Hotspur,2,2,16.37,0.7597
+14025174,1765033200,Newcastle United,Burnley,2,1,15.793,0.7572
+14566707,1765396800,Bayer 04 Leverkusen,Newcastle United,2,2,-3.435,0.4369
+14025207,1765720800,Sunderland,Newcastle United,1,0,1.196,0.53
+14970880,1766002500,Newcastle United,Fulham,2,1,11.424,0.7448
+14025228,1766233800,Newcastle United,Chelsea,2,2,3.174,0.5705
+14025246,1766779200,Manchester United,Newcastle United,1,0,-13.359,0.2621
+14025258,1767123000,Burnley,Newcastle United,1,3,-1.272,0.4778
+14025288,1767538800,Newcastle United,Crystal Palace,2,0,11.391,0.7171
+14025052,1767816900,Newcastle United,Leeds United,4,3,7.293,0.6329
+15197286,1768057200,Newcastle United,Bournemouth,10,9,9.581,0.6832
+15246970,1768334400,Newcastle United,Manchester City,0,2,-0.989,0.477
+
+```
+
+## LINEUPS AND PLAYER STATS
+```csv
+team,team_side,team_formation,player_id,player_name,player_slug,shirt_number,position,height,country,market_value,market_value_currency,age,preferred_foot,contract_until_year,attr_attacking,attr_technical,attr_tactical,attr_defending,attr_creativity,char_positive_types,char_negative_types,positions_detailed,stat_rating,stat_totalRating,stat_countRating,stat_goals,stat_bigChancesCreated,stat_bigChancesMissed,stat_assists,stat_expectedAssists,stat_goalsAssistsSum,stat_accuratePasses,stat_inaccuratePasses,stat_totalPasses,stat_accuratePassesPercentage,stat_accurateOwnHalfPasses,stat_accurateOppositionHalfPasses,stat_accurateFinalThirdPasses,stat_keyPasses,stat_successfulDribbles,stat_successfulDribblesPercentage,stat_tackles,stat_interceptions,stat_yellowCards,stat_directRedCards,stat_redCards,stat_accurateCrosses,stat_accurateCrossesPercentage,stat_totalShots,stat_shotsOnTarget,stat_shotsOffTarget,stat_groundDuelsWon,stat_groundDuelsWonPercentage,stat_aerialDuelsWon,stat_aerialDuelsWonPercentage,stat_totalDuelsWon,stat_totalDuelsWonPercentage,stat_minutesPlayed,stat_goalConversionPercentage,stat_penaltiesTaken,stat_penaltyGoals,stat_penaltyWon,stat_penaltyConceded,stat_shotFromSetPiece,stat_freeKickGoal,stat_goalsFromInsideTheBox,stat_goalsFromOutsideTheBox,stat_shotsFromInsideTheBox,stat_shotsFromOutsideTheBox,stat_headedGoals,stat_leftFootGoals,stat_rightFootGoals,stat_accurateLongBalls,stat_accurateLongBallsPercentage,stat_clearances,stat_errorLeadToGoal,stat_errorLeadToShot,stat_dispossessed,stat_possessionLost,stat_possessionWonAttThird,stat_totalChippedPasses,stat_accurateChippedPasses,stat_touches,stat_wasFouled,stat_fouls,stat_hitWoodwork,stat_ownGoals,stat_dribbledPast,stat_offsides,stat_blockedShots,stat_passToAssist,stat_saves,stat_goalsPrevented,stat_cleanSheet,stat_penaltyFaced,stat_penaltySave,stat_savedShotsFromInsideTheBox,stat_savedShotsFromOutsideTheBox,stat_goalsConcededInsideTheBox,stat_goalsConcededOutsideTheBox,stat_punches,stat_runsOut,stat_successfulRunsOut,stat_highClaims,stat_crossesNotClaimed,stat_matchesStarted,stat_penaltyConversion,stat_setPieceConversion,stat_totalAttemptAssist,stat_totalContest,stat_totalCross,stat_duelLost,stat_aerialLost,stat_attemptPenaltyMiss,stat_attemptPenaltyPost,stat_attemptPenaltyTarget,stat_totalLongBalls,stat_goalsConceded,stat_tacklesWon,stat_tacklesWonPercentage,stat_scoringFrequency,stat_yellowRedCards,stat_savesCaught,stat_savesParried,stat_totalOwnHalfPasses,stat_totalOppositionHalfPasses,stat_totwAppearances,stat_goalKicks,stat_ballRecovery,stat_outfielderBlocks,stat_id,stat_type,stat_appearances,stat_statisticsType,per90_goals,per90_assists,per90_shots,per90_key_passes,per90_tackles,per90_interceptions,per90_fouls,per90_dribbles,per90_duels_won,per90_aerial_won,form_last5_avg_rating,form_last5_goals,form_last5_assists,form_last5_minutes,form_last5_shots,form_last5_matches,heatmap_points,heatmap_total_count,heatmap_centroid_x,heatmap_centroid_y,heatmap_min_x,heatmap_min_y,heatmap_max_x,heatmap_max_y,hm_final_third_share,hm_left_share,hm_center_share,hm_right_share,hm_def_share,hm_mid_share,hm_att_share,hm_grid_3x3,hm_top_zone,hm_top_zone_share,stat_expectedGoals
+team,team_side,team_formation,player_id,player_name,player_slug,shirt_number,position,height,country,market_value,market_value_currency,age,preferred_foot,contract_until_year,attr_attacking,attr_technical,attr_tactical,attr_defending,attr_creativity,char_positive_types,char_negative_types,positions_detailed,stat_rating,stat_totalRating,stat_countRating,stat_goals,stat_bigChancesCreated,stat_bigChancesMissed,stat_assists,stat_expectedAssists,stat_goalsAssistsSum,stat_accuratePasses,stat_inaccuratePasses,stat_totalPasses,stat_accuratePassesPercentage,stat_accurateOwnHalfPasses,stat_accurateOppositionHalfPasses,stat_accurateFinalThirdPasses,stat_keyPasses,stat_successfulDribbles,stat_successfulDribblesPercentage,stat_tackles,stat_interceptions,stat_yellowCards,stat_directRedCards,stat_redCards,stat_accurateCrosses,stat_accurateCrossesPercentage,stat_totalShots,stat_shotsOnTarget,stat_shotsOffTarget,stat_groundDuelsWon,stat_groundDuelsWonPercentage,stat_aerialDuelsWon,stat_aerialDuelsWonPercentage,stat_totalDuelsWon,stat_totalDuelsWonPercentage,stat_minutesPlayed,stat_goalConversionPercentage,stat_penaltiesTaken,stat_penaltyGoals,stat_penaltyWon,stat_penaltyConceded,stat_shotFromSetPiece,stat_freeKickGoal,stat_goalsFromInsideTheBox,stat_goalsFromOutsideTheBox,stat_shotsFromInsideTheBox,stat_shotsFromOutsideTheBox,stat_headedGoals,stat_leftFootGoals,stat_rightFootGoals,stat_accurateLongBalls,stat_accurateLongBallsPercentage,stat_clearances,stat_errorLeadToGoal,stat_errorLeadToShot,stat_dispossessed,stat_possessionLost,stat_possessionWonAttThird,stat_totalChippedPasses,stat_accurateChippedPasses,stat_touches,stat_wasFouled,stat_fouls,stat_hitWoodwork,stat_ownGoals,stat_dribbledPast,stat_offsides,stat_blockedShots,stat_passToAssist,stat_saves,stat_goalsPrevented,stat_cleanSheet,stat_penaltyFaced,stat_penaltySave,stat_savedShotsFromInsideTheBox,stat_savedShotsFromOutsideTheBox,stat_goalsConcededInsideTheBox,stat_goalsConcededOutsideTheBox,stat_punches,stat_runsOut,stat_successfulRunsOut,stat_highClaims,stat_crossesNotClaimed,stat_matchesStarted,stat_penaltyConversion,stat_setPieceConversion,stat_totalAttemptAssist,stat_totalContest,stat_totalCross,stat_duelLost,stat_aerialLost,stat_attemptPenaltyMiss,stat_attemptPenaltyPost,stat_attemptPenaltyTarget,stat_totalLongBalls,stat_goalsConceded,stat_tacklesWon,stat_tacklesWonPercentage,stat_scoringFrequency,stat_yellowRedCards,stat_savesCaught,stat_savesParried,stat_totalOwnHalfPasses,stat_totalOppositionHalfPasses,stat_totwAppearances,stat_goalKicks,stat_ballRecovery,stat_outfielderBlocks,stat_id,stat_type,stat_appearances,stat_statisticsType,per90_goals,per90_assists,per90_shots,per90_key_passes,per90_tackles,per90_interceptions,per90_fouls,per90_dribbles,per90_duels_won,per90_aerial_won,form_last5_avg_rating,form_last5_goals,form_last5_assists,form_last5_minutes,form_last5_shots,form_last5_matches,heatmap_points,heatmap_total_count,heatmap_centroid_x,heatmap_centroid_y,heatmap_min_x,heatmap_min_y,heatmap_max_x,heatmap_max_y,hm_final_third_share,hm_left_share,hm_center_share,hm_right_share,hm_def_share,hm_mid_share,hm_att_share,hm_grid_3x3,hm_top_zone,hm_top_zone_share,stat_expectedGoals
+Wolverhampton,home,3-5-2,252669,José Sá,jose-sa,1,G,192,Portugal,4800000,EUR,33,Right,2027.0,,,51.0,,,22,,GK,6.5777777777778,59.2,9,0,0,0,0,0.05116982,0,153,116,269,56.877323420074,104,49,20,1,0,0.0,0,0,1,0,0,0,0.0,0,0,0,2,100.0,11,91.666666666667,13,92.857142857143,810,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,63,35.795454545455,17,0,0,0,118,0,18,10,354,3,0,0,0,0,0,0,0,17,-4.648,1,0,0,12,5,14,3,11,3,3,10,0,9,0,0,1,0,0,1,1,0,0,0,176,17,0,0.0,0.0,0,0,2,119,150,0,64,81,0,2139127,overall,9,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.0,0.111,0.0,0.0,0.0,0.0,1.444,1.222,6.35,0,0,180,0,2,302,444,10.12,48.24,0,7,96,97,0.045,0.9887,0.009,0.0023,0.1036,0.8514,0.045,"10,0,0,85,0,0,4,0,0",mid_left,0.8468,
+Wolverhampton,home,3-5-2,1014835,Yerson Mosquera,yerson-mosquera,15,D,188,Colombia,10800000,EUR,24,Right,2030.0,,,,,,"15,9",18,"DC,DR",6.6,72.6,11,0,1,1,0,0.30400253,0,265,49,314,84.394904458599,170,95,37,6,3,42.857142857143,27,12,6,0,0,2,22.222222222222,7,3,2,51,66.233766233766,17,39.53488372093,68,56.666666666667,871,0.0,0,0,0,1,0,0,0,0,7,0,0,0,0,9,33.333333333333,44,0,0,3,89,0,13,5,527,22,14,1,2,7,1,2,0,0,,1,0,0,0,0,14,4,0,0,0,0,0,10,0,0,6,7,9,52,26,0,0,0,27,18,14,51.851851851852,0.0,0,0,0,189,125,0,0,40,6,2261089,overall,12,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.723,0.62,2.79,1.24,1.447,0.31,7.026,1.757,7.47,1,0,260,2,3,580,653,38.07,31.13,0,0,97,100,0.0582,0.4533,0.4349,0.1118,0.5926,0.3492,0.0582,"25,29,6,19,12,4,2,3,2",def_center,0.2879,0.6754
+Wolverhampton,home,3-5-2,846308,Santiago Bueno,santiago-bueno,4,D,189,Uruguay,9200000,EUR,27,Right,2028.0,37.0,42.0,73.0,80.0,38.0,15,,DC,6.8333333333333,82.0,12,2,0,0,0,0.46392094,2,411,54,465,88.387096774194,246,165,41,4,0,0.0,30,15,2,0,0,1,33.333333333333,3,3,0,35,62.5,25,59.52380952381,60,61.224489795918,1024,66.666666666667,0,0,1,0,0,0,2,0,3,0,0,0,2,27,54.0,46,0,0,1,64,0,19,7,607,5,13,0,0,6,0,0,0,0,,1,0,0,0,0,17,4,0,0,0,0,0,11,0,0,4,1,3,38,17,0,0,0,50,21,15,50.0,512.0,0,0,0,260,205,0,0,27,7,2163502,overall,12,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.176,0.0,0.264,0.352,2.637,1.318,1.143,0.0,5.273,2.197,6.77,0,0,214,1,3,652,720,37.92,39.47,1,0,97,97,0.1125,0.4431,0.4819,0.075,0.4319,0.4556,0.1125,"17,24,2,22,19,5,5,5,1",def_center,0.2431,1.5547
+Wolverhampton,home,3-5-2,856250,Ladislav Krejčí,ladislav-krejci,37,D,191,Czechia,21000000,EUR,26,Left,2026.0,43.0,49.0,57.0,59.0,47.0,,,"DC,DL",6.7875,108.6,16,2,1,2,1,1.21580648,3,678,119,797,85.069008782936,406,272,112,7,0,0.0,17,16,2,0,0,2,20.0,14,8,3,22,36.666666666667,39,59.090909090909,61,48.412698412698,1392,14.285714285714,0,0,0,0,0,0,2,0,13,1,1,1,0,58,51.327433628319,64,1,0,6,141,0,70,37,986,6,23,0,1,10,0,3,0,0,,1,0,0,0,0,23,7,0,0,0,0,0,16,0,0,7,1,10,65,27,0,0,0,113,30,11,64.705882352941,696.0,0,0,0,439,358,0,0,44,10,2261094,overall,16,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.129,0.065,0.905,0.453,1.099,1.034,1.487,0.0,3.944,2.522,5.9,0,0,90,1,1,982,1164,38.55,65.98,0,0,97,100,0.5644,0.4682,0.4218,0.11,0.0885,0.3471,0.5644,"3,4,2,18,12,5,26,26,5",att_center,0.2629,1.9637
+Wolverhampton,home,3-5-2,1096210,Jackson Tchatchoua,jackson-tchatchoua,38,M,180,Cameroon,13200000,EUR,24,Right,2030.0,48.0,48.0,39.0,48.0,57.0,,13,"DR,MR",6.5315789473684,124.1,19,0,2,0,0,1.02659313,0,262,81,343,76.384839650146,114,148,54,12,3,30.0,19,9,2,0,0,14,24.561403508772,1,0,1,25,51.020408163265,18,52.941176470588,43,51.807228915663,1112,0.0,0,0,0,0,0,0,0,0,1,0,0,0,0,12,48.0,34,0,2,4,168,3,22,13,605,3,4,0,0,9,1,0,0,0,,1,0,0,0,0,16,7,0,0,0,0,0,10,0,0,12,10,57,40,16,0,0,0,25,23,7,36.842105263158,0.0,0,0,0,137,206,0,0,42,6,2163524,overall,20,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.081,0.971,1.538,0.728,0.324,0.243,3.48,1.457,6.83,0,1,136,1,3,588,728,49.55,14.04,0,0,100,97,0.011,0.3049,0.4011,0.294,0.8915,0.0975,0.011,"24,38,27,6,2,2,1,0,0",def_center,0.3764,0.2567
+Wolverhampton,home,3-5-2,1035996,André,andre,7,M,176,Brazil,29000000,EUR,24,Right,2029.0,48.0,58.0,63.0,58.0,53.0,"9,13,25",,"MC,DM",6.795,135.9,20,0,1,0,0,0.65498315,0,631,59,690,91.449275362319,328,303,110,10,9,47.368421052632,42,15,5,0,0,8,22.222222222222,5,0,1,72,51.428571428571,4,28.571428571429,76,49.350649350649,1427,0.0,0,0,0,0,1,0,0,0,0,5,0,0,0,34,65.384615384615,34,1,4,16,131,6,44,27,946,21,21,0,0,22,0,4,0,0,,0,0,0,0,0,25,5,0,0,0,0,0,15,0,0,10,19,36,78,10,0,0,0,52,30,20,47.619047619048,0.0,0,0,0,344,346,0,0,106,7,2139159,overall,20,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.315,0.631,2.649,0.946,1.324,0.568,4.793,0.252,6.6,0,0,72,0,1,978,1166,44.19,49.6,0,0,99,100,0.2736,0.3233,0.5652,0.1115,0.2822,0.4443,0.2736,"7,17,4,16,24,4,9,16,3",mid_center,0.2384,0.1647
+Wolverhampton,home,3-5-2,1015267,João Gomes,joao-gomes,8,M,176,Brazil,36000000,EUR,24,Right,2030.0,54.0,53.0,46.0,43.0,55.0,"9,25,26",18,"MC,DM",6.715,134.3,20,0,1,0,0,0.89747099,0,739,116,855,86.432748538012,340,399,171,7,22,66.666666666667,52,24,6,0,0,7,33.333333333333,10,4,4,100,49.019607843137,18,51.428571428571,118,49.372384937238,1596,0.0,0,0,0,0,1,0,0,0,6,4,0,0,0,26,59.090909090909,30,0,1,24,203,7,44,25,1191,26,41,0,0,28,0,2,0,0,,0,0,0,0,0,26,6,0,0,0,0,0,18,0,0,7,33,21,121,17,0,0,0,44,32,31,59.615384615385,0.0,0,0,0,373,482,0,0,112,4,2139165,overall,20,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.564,0.395,2.932,1.353,2.312,1.241,6.654,1.015,6.8,0,0,180,0,2,1263,1484,47.13,54.64,0,0,95,100,0.4036,0.2844,0.5404,0.1752,0.2608,0.3356,0.4036,"6,13,6,11,18,5,11,22,7",att_center,0.2244,0.7104
+Wolverhampton,home,3-5-2,1899647,Mateus Mané,mateus-mane,36,M,175,England,230000,EUR,18,Right,2029.0,,,,,,,14,ST,6.91,69.1,10,2,0,0,1,0.37917215,3,70,21,91,76.923076923077,21,49,30,5,6,26.086956521739,9,1,0,0,0,4,26.666666666667,12,7,4,29,44.615384615385,2,22.222222222222,31,41.891891891892,456,16.666666666667,0,0,1,0,0,0,0,2,3,9,0,0,2,1,20.0,7,0,1,9,77,2,3,1,218,14,7,0,0,4,0,1,0,0,,0,0,0,0,0,7,1,0,0,0,0,0,4,0,0,5,23,15,43,7,0,0,0,5,8,4,44.444444444444,228.0,0,0,0,23,68,1,0,16,0,2441190,overall,10,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.395,0.197,2.368,0.987,1.776,0.197,1.382,1.184,6.118,0.395,,0,0,90,0,0,264,281,56.24,54.08,0,1,98,100,0.4377,0.2206,0.3808,0.3986,0.3203,0.242,0.4377,"9,10,13,6,9,10,7,19,17",att_center,0.1922,0.5423
+Wolverhampton,home,3-5-2,1013928,Hugo Bueno,hugo-bueno,3,M,180,Spain,10800000,EUR,23,Left,2028.0,47.0,53.0,39.0,53.0,55.0,,,"DL,ML",6.5611111111111,118.1,18,0,1,0,1,1.57514805,1,348,71,419,83.054892601432,181,167,83,20,13,37.142857142857,35,18,1,0,0,31,34.065934065934,7,4,3,55,46.218487394958,9,50.0,64,46.715328467153,1167,0.0,0,0,0,0,0,0,0,0,3,4,0,0,0,11,36.666666666667,30,0,0,15,198,4,22,6,840,7,8,0,0,20,0,0,0,0,,1,0,0,0,0,15,6,0,0,0,0,0,12,0,0,20,35,91,73,9,0,0,0,30,21,17,48.571428571429,0.0,0,0,0,215,204,0,0,56,2,2139169,overall,18,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.077,0.54,1.542,2.699,1.388,0.617,1.003,4.936,0.694,6.9,0,0,180,1,2,785,992,49.85,80.06,1,0,99,100,0.8337,0.3216,0.378,0.3004,0.0827,0.0837,0.8337,"3,2,4,4,2,2,26,34,24",att_center,0.3357,0.3653
+Wolverhampton,home,3-5-2,987734,Tolu Arokodare,tolu-arokodare,14,F,196,Nigeria,20000000,EUR,25,Right,2029.0,68.0,42.0,51.0,27.0,48.0,"1,25","6,14",ST,6.5125,104.2,16,1,0,2,0,0.20618516,1,80,61,141,56.737588652482,23,57,24,8,11,52.380952380952,4,3,1,0,0,0,0.0,20,4,12,22,40.740740740741,48,51.063829787234,70,47.297297297297,693,5.0,0,0,0,0,1,0,1,0,17,3,1,0,0,1,25.0,19,0,0,11,123,4,3,2,292,7,11,0,0,1,2,4,0,0,,0,0,0,0,0,13,4,0,0,0,0,0,7,0,0,8,21,0,78,46,0,0,0,4,17,2,50.0,693.0,0,0,0,40,101,0,0,18,0,2261086,overall,17,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.13,0.0,2.597,1.039,0.519,0.39,1.429,1.429,9.091,6.234,6.6,1,0,173,1,3,365,428,61.7,50.12,3,1,97,97,0.2921,0.1168,0.4136,0.4696,0.2664,0.4416,0.2921,"3,11,12,7,11,26,1,19,9",mid_right,0.2593,1.5048
+Wolverhampton,home,3-5-2,786186,Hee-Chan Hwang,hee-chan-hwang,11,F,177,South Korea,9200000,EUR,29,Right,2028.0,57.0,44.0,37.0,27.0,44.0,,14,"ST,LW",6.60625,105.7,16,2,1,2,1,0.79163218,3,182,58,240,75.833333333333,74,108,61,7,8,36.363636363636,8,6,3,0,0,3,17.647058823529,14,5,6,25,37.313432835821,5,41.666666666667,30,37.974683544304,886,14.285714285714,1,1,0,0,0,0,2,0,9,5,0,1,1,6,66.666666666667,12,2,1,6,117,2,9,5,394,9,20,0,0,3,5,3,0,0,,0,0,0,0,0,14,2,0,0,0,0,0,11,100,0,7,22,17,49,7,0,0,0,9,16,3,37.5,443.0,0,0,0,92,148,0,0,28,0,2139115,overall,16,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.203,0.102,1.422,0.711,0.813,0.609,2.032,0.813,3.047,0.508,6.53,1,0,177,4,4,448,482,56.36,65.27,0,0,99,100,0.5726,0.1763,0.4564,0.3672,0.1473,0.2801,0.5726,"3,6,6,7,13,8,7,27,23",att_center,0.2656,2.0765
+Newcastle United,away,4-3-3,162653,Nick Pope,nick-pope,1,G,198,England,6700000,EUR,33,Right,2026.0,,,76.0,,,"20,22,23",,GK,7.0,105.0,15,0,0,0,0,0.00657826,0,190,137,327,58.103975535168,157,33,3,0,0,0.0,1,0,1,0,0,0,0.0,0,0,0,1,100.0,11,100.0,12,100.0,1337,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,56,29.166666666667,24,1,1,0,141,0,8,7,526,1,0,0,0,0,0,0,0,45,0.0127,6,1,0,34,11,13,4,7,17,16,20,0,15,0,0,0,0,0,0,0,0,0,0,192,17,1,100.0,0.0,0,0,13,178,149,1,101,131,0,2135761,overall,15,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.0,0.0,0.067,0.0,0.0,0.0,0.808,0.74,7.18,0,0,335,0,4,413,689,10.57,48.81,0,6,46,94,0.0595,0.9811,0.0189,0.0,0.106,0.8345,0.0595,"10,1,0,82,1,0,6,0,0",mid_left,0.8244,
+Newcastle United,away,4-3-3,69256,Kieran Trippier,kieran-trippier,2,D,174,England,2300000,EUR,35,Right,2026.0,50.0,57.0,47.0,66.0,68.0,15,,DR,6.8222222222222,61.4,9,0,0,0,0,0.85835699,0,383,86,469,81.663113006397,171,212,123,14,2,66.666666666667,10,4,1,0,0,16,35.555555555556,0,0,0,19,40.425531914894,10,58.823529411765,29,45.3125,700,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,37.5,19,0,0,3,128,0,36,15,657,8,13,0,0,11,0,0,0,0,,3,0,0,0,0,8,2,0,0,0,0,0,8,0,0,14,3,45,35,7,0,0,0,48,10,6,60.0,0.0,0,0,0,192,277,0,0,35,1,2135771,overall,9,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.0,0.0,1.8,1.286,0.514,1.671,0.257,3.729,1.286,7.38,0,2,282,1,4,604,747,49.4,16.46,1,0,99,99,0.0321,0.2851,0.4659,0.249,0.8969,0.071,0.0321,"26,42,22,2,4,1,0,1,2",def_center,0.4163,
+Newcastle United,away,4-3-3,1014286,Malick Thiaw,malick-thiaw,12,D,194,Germany,37000000,EUR,24,Right,,37.0,48.0,76.0,81.0,46.0,"15,13,16",,DC,7.1222222222222,128.2,18,3,1,2,0,0.4333163,3,778,94,872,89.220183486239,483,295,83,2,2,100.0,22,18,3,0,0,0,0.0,14,6,4,26,60.46511627907,62,70.454545454545,88,67.175572519084,1488,21.428571428571,0,0,0,1,0,0,3,0,13,1,2,0,1,46,58.974358974359,109,1,1,2,110,0,34,18,1090,2,12,0,0,5,0,4,0,0,,2,0,0,0,0,20,4,0,0,0,0,0,17,0,0,2,2,7,43,26,0,0,0,78,24,16,72.727272727273,496.0,0,0,0,517,355,2,0,70,14,2176546,overall,18,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.181,0.0,0.847,0.121,1.331,1.089,0.726,0.121,5.323,3.75,7.1,0,0,444,5,5,1063,1313,37.22,38.96,0,0,97,97,0.1318,0.46,0.4661,0.0739,0.4577,0.4105,0.1318,"19,24,3,21,16,4,5,7,1",def_center,0.2384,1.8334
+Newcastle United,away,4-3-3,910046,Sven Botman,sven-botman,4,D,193,Netherlands,33000000,EUR,26,Left,2030.0,39.0,46.0,64.0,78.0,45.0,,,DC,6.72,67.2,10,0,2,0,1,0.26501675,1,375,58,433,86.605080831409,279,96,9,5,1,100.0,6,6,0,0,0,0,0.0,3,2,1,10,62.5,23,53.488372093023,33,55.932203389831,703,0.0,0,0,0,0,0,0,0,0,3,0,0,0,0,19,47.5,50,0,2,1,65,1,21,11,541,3,6,0,1,0,0,0,0,0,,2,0,0,0,0,9,2,0,0,0,0,0,8,0,0,5,1,1,26,20,0,0,0,40,11,3,50.0,0.0,0,0,0,303,130,0,3,39,8,2192029,overall,11,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.128,0.384,0.64,0.768,0.768,0.768,0.128,4.225,2.945,7.1,0,0,207,4,4,560,643,33.49,60.52,0,1,97,98,0.3872,0.5505,0.3841,0.0653,0.0731,0.5397,0.3872,"4,3,0,29,20,5,22,15,1",mid_left,0.2877,0.2682
+Newcastle United,away,4-3-3,1136730,Lewis Hall,lewis-hall,3,D,179,England,30000000,EUR,21,Left,,48.0,58.0,58.0,70.0,59.0,15,,DL,6.8714285714286,96.2,14,0,4,1,1,1.50743289,1,461,81,542,85.055350553506,197,264,125,11,21,75.0,27,16,1,0,0,7,14.285714285714,12,2,3,64,68.817204301075,18,51.428571428571,82,64.0625,942,0.0,0,0,0,0,0,0,0,0,4,8,0,0,0,19,41.304347826087,36,1,0,13,176,4,33,13,878,16,4,2,0,5,0,7,0,0,,1,0,0,0,0,14,2,0,0,0,0,0,10,0,0,11,28,49,46,17,0,0,0,46,16,17,62.962962962963,0.0,0,0,0,220,322,0,0,49,5,2176548,overall,14,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.096,1.146,1.051,2.58,1.529,0.382,2.006,7.834,1.72,6.6,0,0,101,1,4,804,1011,48.25,78.59,0,0,99,100,0.818,0.2957,0.4827,0.2216,0.0435,0.1385,0.818,"0,1,4,4,6,4,25,42,14",att_center,0.4204,0.4846
+Newcastle United,away,4-3-3,866469,Bruno Guimarães,bruno-guimaraes,39,M,182,Brazil,77000000,EUR,28,Right,2028.0,65.0,61.0,57.0,45.0,74.0,"25,7,26",,"MC,DM",7.445,148.9,20,8,5,3,3,2.5393114,11,893,135,1028,86.867704280156,334,559,327,30,12,36.363636363636,42,11,4,0,0,9,20.0,29,15,9,99,50.510204081633,11,35.483870967742,110,48.458149779736,1749,27.586206896552,1,1,1,0,1,0,5,3,12,17,2,1,5,55,63.218390804598,25,0,0,31,271,16,76,50,1415,45,28,2,0,20,1,5,1,0,,5,0,0,0,0,22,5,0,0,0,0,0,19,100,0,29,33,45,117,20,0,0,0,87,27,30,71.428571428571,218.625,0,0,0,358,670,4,0,93,1,2135767,overall,20,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.412,0.154,1.492,1.544,2.161,0.566,1.441,0.617,5.66,0.566,7.6,1,2,389,3,5,1346,1627,53.36,42.23,1,0,100,100,0.1838,0.2041,0.4905,0.3055,0.4407,0.3755,0.1838,"7,21,16,9,20,9,4,8,6",def_center,0.2084,3.8877
+Newcastle United,away,4-3-3,892673,Sandro Tonali,sandro-tonali,8,M,181,Italy,69000000,EUR,25,Right,2028.0,61.0,59.0,64.0,57.0,66.0,7,,MC,6.9210526315789,131.5,19,0,3,0,1,1.5091203,1,736,128,864,85.185185185185,320,416,205,17,11,57.894736842105,16,19,2,0,0,13,21.666666666667,16,5,4,52,50.980392156863,8,57.142857142857,60,51.724137931034,1433,0.0,0,0,0,0,1,0,0,0,6,10,0,0,0,38,48.717948717949,19,0,1,11,220,8,55,29,1140,27,14,1,0,17,1,7,0,0,,5,0,0,0,0,13,4,0,0,0,0,0,18,0,0,17,19,60,56,6,0,0,0,78,17,12,75.0,0.0,0,0,0,354,510,0,0,87,6,2135745,overall,21,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.0,0.063,1.005,1.068,1.005,1.193,0.879,0.691,3.768,0.502,7.35,0,2,360,4,4,1122,1321,50.94,46.48,2,0,99,100,0.2521,0.2165,0.5662,0.2173,0.3671,0.3808,0.2521,"8,20,9,8,23,7,6,13,6",mid_center,0.2309,0.6538
+Newcastle United,away,4-3-3,560128,Joelinton,joelinton,7,M,186,Brazil,32000000,EUR,29,Right,2028.0,54.0,47.0,44.0,42.0,55.0,25,,MC,6.8647058823529,116.7,17,2,2,1,0,0.9051386,2,430,90,520,82.692307692308,184,246,125,11,6,42.857142857143,27,15,5,0,0,0,0.0,18,8,5,51,50.0,34,54.838709677419,85,51.829268292683,1228,11.111111111111,0,0,0,0,0,0,2,0,15,3,1,1,0,9,56.25,30,0,2,10,131,8,12,8,736,18,23,1,0,13,1,5,0,0,,2,0,0,0,0,14,3,0,0,0,0,0,15,0,0,11,14,5,79,28,0,0,0,16,17,13,48.148148148148,614.0,0,0,0,216,304,1,0,76,3,2135741,overall,17,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.147,0.0,1.319,0.806,1.979,1.099,1.686,0.44,6.23,2.492,7.2,2,0,327,14,4,812,949,50.0,66.34,0,0,98,100,0.5532,0.2518,0.5058,0.2424,0.0927,0.3541,0.5532,"3,4,2,9,17,10,13,30,13",att_center,0.295,1.2909
+Newcastle United,away,4-3-3,855647,Harvey Barnes,harvey-barnes,11,F,181,England,35000000,EUR,28,Right,2028.0,72.0,58.0,53.0,29.0,62.0,,,LW,6.9105263157895,131.3,19,5,2,7,0,1.79486508,5,210,49,259,81.081081081081,51,159,102,14,10,35.714285714286,6,1,0,0,0,11,24.444444444444,30,15,7,26,37.142857142857,4,44.444444444444,30,37.974683544304,949,16.666666666667,0,0,0,0,0,0,4,1,22,8,0,2,3,4,50.0,12,0,1,12,142,6,12,5,456,10,8,0,0,8,2,8,1,0,,1,0,0,0,0,9,3,0,0,0,0,0,9,0,0,13,28,45,49,5,0,0,0,8,12,3,50.0,189.8,0,0,0,59,200,2,0,33,0,2135755,overall,20,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.474,0.0,2.845,1.328,0.569,0.095,0.759,0.948,2.845,0.379,6.95,0,1,192,8,4,493,540,65.66,62.44,2,1,99,100,0.5833,0.1,0.3463,0.5537,0.2204,0.1963,0.5833,"2,8,12,4,4,11,4,22,32",att_right,0.3241,4.4781
+Newcastle United,away,4-3-3,980623,Nick Woltemade,nick-woltemade,27,F,198,Germany,75000000,EUR,23,Right,2031.0,76.0,54.0,47.0,19.0,60.0,"2,5,25",14,ST,6.6944444444444,120.5,18,7,2,6,2,0.75391225,9,156,57,213,73.239436619718,49,107,60,11,8,34.782608695652,15,3,0,0,0,0,0.0,27,12,9,37,37.0,28,38.888888888889,65,37.790697674419,1267,25.925925925926,1,1,0,0,0,0,7,0,25,2,2,0,5,4,57.142857142857,18,0,0,29,145,6,8,8,425,14,15,2,1,6,7,6,0,0,,1,0,0,0,0,14,4,0,0,0,0,0,16,100,0,11,23,2,107,44,0,0,0,7,18,8,53.333333333333,181.0,0,0,0,59,154,0,0,27,1,2261084,overall,18,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.497,0.142,1.918,0.781,1.066,0.213,1.066,0.568,4.617,1.989,7.0,4,0,379,8,5,515,567,60.36,50.12,1,2,98,97,0.2416,0.1093,0.4691,0.4215,0.2363,0.522,0.2416,"2,14,8,8,20,25,1,14,9",mid_right,0.2451,6.0475
+Newcastle United,away,4-3-3,914902,Anthony Gordon,gordon-anthony,10,F,183,England,62000000,EUR,24,Right,,74.0,65.0,49.0,25.0,65.0,"7,13,2",,LW,6.9666666666667,104.5,15,2,5,6,1,2.50975517,3,249,64,313,79.552715654952,67,182,121,16,23,46.938775510204,12,1,2,1,1,10,20.408163265306,26,9,10,57,48.305084745763,5,38.461538461538,62,47.328244274809,1010,7.6923076923077,2,2,0,0,0,0,2,0,18,8,0,0,2,12,63.157894736842,9,0,1,15,177,5,14,7,581,22,10,2,0,11,1,7,0,0,,1,0,0,0,0,11,4,0,0,0,0,0,14,100,0,16,49,49,69,8,0,0,0,19,15,7,58.333333333333,505.0,0,0,0,78,235,1,0,34,0,2135779,overall,16,"{'sportSlug': 'football', 'statisticsType': 'player'}",0.178,0.089,2.317,1.426,1.069,0.089,0.891,2.05,5.525,0.446,7.48,1,0,317,12,5,614,692,62.17,75.61,0,6,100,100,0.724,0.1257,0.3873,0.487,0.0434,0.2327,0.724,"0,2,2,2,8,14,10,29,33",att_right,0.328,4.3424
+
+```
+
+---
+
+Now analyze this match data and provide your betting recommendations following the framework above.
